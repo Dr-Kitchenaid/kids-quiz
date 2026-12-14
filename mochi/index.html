@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ร้านโมจิความรู้</title>
+<meta name="claude:search" content="เกมติวสอบสำหรับเด็ก ป.3 แบบตอบคำถามหลายตัวเลือก ครอบคลุมภาษาไทย คณิตศาสตร์การหาร Mathematics วิทยาศาสตร์ Science แม่เหล็ก English สังคม ประวัติศาสตร์ ภาษาจีน นาฏศิลป์ Coding และ Wellbeing ตอบถูกแล้วได้โมจิใส่กล่อง มีนาฬิกา เงิน แม่เหล็ก และหน้าแสดงอารมณ์ให้ดู พร้อมปุ่มอ่านออกเสียง A colourful mochi-box quiz game for third graders, like a flashcard trivia game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ee,#141a33);--ink:light-dark(#1f2147,#eef0ff);--card:light-dark(#ffffff,#212a4d);--line:light-dark(#e6dcf0,#37406a);--band:light-dark(#3346b8,#26338a);--lem:#ffd23f;--mint:light-dark(#2fbf8f,#35d09c);--rose:light-dark(#d81b60,#ff6f9c);--soft:light-dark(#5d5f86,#c3c7ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Mali,"Noto Sans Thai","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--lem);outline-offset:3px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:.1em 0 .3em}
+h2{font-size:24px;line-height:1.25;margin:0 0 16px}
+
+.top{background:var(--band);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.kick{margin:0;font-weight:600;opacity:.9}
+.top p{font-size:19px;max-width:30em}
+.pill{display:inline-block;background:var(--lem);color:#1f2147;font-weight:700;border-radius:999px;padding:8px 18px;font-size:19px}
+.bigbox{margin:0;text-align:center}
+.bigbox svg{width:min(100%,340px);height:auto}
+.bigbox figcaption{font-size:19px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.subj{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 14px;min-height:84px;position:relative}
+.subj:hover{border-color:var(--band)}
+.subj svg{flex:none;width:50px;height:44px}
+.subj b{display:block;font-size:19px;line-height:1.2}
+.subj small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
+.subj em{position:absolute;top:6px;right:12px;font-style:normal;color:#e0a100;font-size:15px}
+.note{color:var(--soft);font-size:14px;margin-top:20px}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--band);color:#fff;padding:10px max(5vw,16px)}
+.bar b{font-size:19px}
+.ghost{background:transparent;border:2px solid currentColor;border-radius:999px;padding:8px 16px;min-height:44px}
+.prog{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.prog i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.3);display:block}
+.prog i.on{background:#fff}.prog i.ok{background:var(--lem)}.prog i.no{background:#0d1030}
+
+.play{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;max-width:1100px;margin:0 auto;align-items:start}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,3vw,32px);border:3px solid var(--line)}
+.num{margin:0 0 6px;color:var(--soft);font-size:15px}
+.qrow{display:flex;gap:12px;align-items:flex-start}
+.q{flex:1;font-size:clamp(21px,3.2vw,28px);line-height:1.4;margin:0 0 14px}
+.say{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--lem);color:#1f2147;display:grid;place-items:center}
+.say svg{width:26px;height:26px}
+.pic{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:6px 0 18px;padding:14px;border-radius:20px;background:light-dark(#f4f5ff,#1a2142)}
+.pic svg{max-width:100%;height:auto}
+.story{font-size:19px;line-height:1.8;margin:0;text-align:left;white-space:pre-line}
+.big{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:var(--card);border-radius:16px;padding:8px 12px;flex:1 1 100%}
+.grp b{flex:0 0 100%;text-align:center;font-size:20px}
+.tag{background:var(--lem);color:#1f2147;border-radius:12px;padding:4px 14px;font-weight:700;font-size:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.opt{background:var(--bg);border:3px solid var(--line);border-radius:20px;padding:14px 16px;min-height:64px;font-size:21px;font-weight:600;line-height:1.3}
+.opt:not(:disabled):hover{border-color:var(--band)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--mint);border-color:var(--mint);color:#06281c}
+.opt.wrong{border-color:var(--rose);text-decoration:line-through;opacity:.75}
+.fb{margin-top:16px;border-radius:20px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:18px}
+.fb.ok{background:light-dark(#d9f7ea,#103626)}
+.fb.no{background:light-dark(#ffe1ea,#43102a)}
+.fb b{font-size:21px}
+.fb span{flex:1 1 100%}
+.go{background:var(--band);color:#fff;border:0;border-radius:999px;padding:12px 24px;min-height:48px;font-size:19px;font-weight:700;margin-left:auto}
+.alt{background:var(--lem);color:#1f2147;border:0;border-radius:999px;padding:12px 24px;min-height:48px;font-size:19px;font-weight:700}
+.side{text-align:center;position:sticky;top:12px}
+.side svg{width:100%;height:auto}
+.side p{margin:4px 0;font-size:18px}
+
+.endv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;max-width:1000px;margin:0 auto}
+.endv figure{margin:0}.endv svg{width:100%;max-width:340px;height:auto;display:block;margin:auto}
+.stars{font-size:48px;color:#e0a100;margin:0;letter-spacing:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btns .go{margin-left:0}
+.btns .ghost{color:var(--ink)}
+
+@media(max-width:760px){
+ .top .wrap{grid-template-columns:minmax(0,1fr) 170px}
+ .top p{font-size:17px}
+ .play{grid-template-columns:minmax(0,1fr)}
+ .side{display:none}
+ .endv{grid-template-columns:minmax(0,1fr)}
+ .endv svg{max-width:240px}
+}
+@media(max-width:460px){.top .wrap{grid-template-columns:minmax(0,1fr)}.bigbox svg{width:240px}}
+@media(prefers-reduced-motion:no-preference){.opt,.subj{transition:border-color .15s}.fb{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.4}}}
+</style>
+</head>
+<body>
+<main id="app"><p class="band">กำลังเปิดร้านโมจิ…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=n=>Math.floor(Math.random()*n);
+const pick=a=>a[R(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const mk=(q,opts,x={})=>({q,a:opts[0],opts:shuf(uniq(opts)),...x});
+const MOCHI=['#ffc2d6','#c8ecb0','#fff3d6','#d9ccff','#ffd8a8','#bfe6ff'];
+const pad=n=>String(n).padStart(2,'0');
+
+/* ---------- pictures ---------- */
+const sin=Math.sin,cos=Math.cos,rad=d=>d*Math.PI/180;
+function clock(h,m){
+  let n='';for(let i=1;i<=12;i++){const a=rad(i*30);n+=`<text x="${(60+43*sin(a)).toFixed(1)}" y="${(60-43*cos(a)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#1f2147">${i}</text>`}
+  const hr=rad(((h%12)+m/60)*30),mn=rad(m*6);
+  return `<svg viewBox="0 0 120 120" width="180" height="180" role="img" aria-label="นาฬิกา"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#1f2147" stroke-width="4"/>${n}<line x1="60" y1="60" x2="${(60+40*sin(mn)).toFixed(1)}" y2="${(60-40*cos(mn)).toFixed(1)}" stroke="#1f2147" stroke-width="3.5" stroke-linecap="round"/><line x1="60" y1="60" x2="${(60+26*sin(hr)).toFixed(1)}" y2="${(60-26*cos(hr)).toFixed(1)}" stroke="#d81b60" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="60" r="4.5" fill="#1f2147"/></svg>`;
+}
+function money(v){
+  if(v>=20){const c={20:'#4caf50',50:'#3d7bd9',100:'#e0483e'}[v];
+    return `<svg viewBox="0 0 110 58" width="104" height="55"><rect x="2" y="2" width="106" height="54" rx="6" fill="${c}" stroke="#1f2147" stroke-width="2"/><rect x="10" y="10" width="90" height="38" rx="4" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><text x="55" y="29" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="700" fill="#fff">${v}</text><text x="55" y="47" text-anchor="middle" font-size="8" fill="#fff">บาท</text></svg>`}
+  const ring=v===10?'#c9ccd1':v===2?'#e6c35c':'#d4d7dc',core=v===10?'#e6b84a':ring;
+  return `<svg viewBox="0 0 60 60" width="54" height="54"><circle cx="30" cy="30" r="27" fill="${ring}" stroke="#1f2147" stroke-width="2"/><circle cx="30" cy="30" r="${v===10?18:22}" fill="${core}"/><text x="30" y="27" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="#1f2147">${v}</text><text x="30" y="43" text-anchor="middle" font-size="8" fill="#1f2147">บาท</text></svg>`;
+}
+function magnet(x,left){
+  const [a,b]=left==='N'?['N','S']:['S','N'],col={N:'#e0483e',S:'#3d7bd9'};
+  return `<rect x="${x}" y="20" width="60" height="40" fill="${col[a]}" stroke="#1f2147" stroke-width="2.5"/><rect x="${x+60}" y="20" width="60" height="40" fill="${col[b]}" stroke="#1f2147" stroke-width="2.5"/><text x="${x+30}" y="41" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="700" fill="#fff">${a}</text><text x="${x+90}" y="41" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="700" fill="#fff">${b}</text>`;
+}
+const magnets=(l,r)=>`<svg viewBox="0 0 290 80" width="320" height="88" role="img" aria-label="แม่เหล็กสองแท่ง">${magnet(5,l)}${magnet(165,r)}</svg>`;
+function feel(k){
+  const eyes=k==='surprised'?'<circle cx="62" cy="72" r="8" fill="#1f2147"/><circle cx="98" cy="72" r="8" fill="#1f2147"/>':'<ellipse cx="62" cy="74" rx="6" ry="8" fill="#1f2147"/><ellipse cx="98" cy="74" rx="6" ry="8" fill="#1f2147"/>';
+  const extra={
+   happy:'<path d="M58 104 Q80 128 102 104" fill="#fff" stroke="#1f2147" stroke-width="3" stroke-linejoin="round"/><circle cx="48" cy="96" r="8" fill="#ff8fb1" opacity=".7"/><circle cx="112" cy="96" r="8" fill="#ff8fb1" opacity=".7"/>',
+   sad:'<path d="M62 118 Q80 104 98 118" fill="none" stroke="#1f2147" stroke-width="3.5" stroke-linecap="round"/><path d="M52 60 L70 56 M108 60 L90 56" stroke="#1f2147" stroke-width="3" stroke-linecap="round"/><path d="M98 84 q-5 10 0 14 q5 -4 0 -14z" fill="#5bb4ff"/>',
+   angry:'<path d="M62 118 Q80 106 98 118" fill="none" stroke="#1f2147" stroke-width="3.5" stroke-linecap="round"/><path d="M50 56 L72 66 M110 56 L88 66" stroke="#1f2147" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="98" r="9" fill="#e0483e" opacity=".55"/><circle cx="112" cy="98" r="9" fill="#e0483e" opacity=".55"/>',
+   surprised:'<ellipse cx="80" cy="112" rx="10" ry="13" fill="#7a2a3a" stroke="#1f2147" stroke-width="3"/><path d="M52 54 Q62 46 72 54 M88 54 Q98 46 108 54" fill="none" stroke="#1f2147" stroke-width="3" stroke-linecap="round"/>'}[k];
+  return `<svg viewBox="0 0 160 160" width="180" height="180" role="img" aria-label="ใบหน้า"><circle cx="80" cy="84" r="56" fill="#ffd9b8" stroke="#1f2147" stroke-width="3"/><path d="M26 74 Q32 22 80 24 Q128 22 134 74 Q114 44 80 44 Q46 44 26 74Z" fill="#2e2440"/>${eyes}${extra}</svg>`;
+}
+const story=t=>`<p class="story">${t}</p>`;
+const big=t=>`<div class="big">${t}</div>`;
+function mochi(col,x,y,sc=1){
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><ellipse cx="0" cy="13" rx="17" ry="4" fill="#000" opacity=".15"/><path d="M-17 8 Q-19 -14 0 -15 Q19 -14 17 8 Q0 15 -17 8Z" fill="${col}" stroke="#1f2147" stroke-width="2"/><ellipse cx="-7" cy="-8" rx="5" ry="3" fill="#fff" opacity=".8"/><circle cx="-6" cy="0" r="1.8" fill="#1f2147"/><circle cx="6" cy="0" r="1.8" fill="#1f2147"/><path d="M-3 4 Q0 6.5 3 4" fill="none" stroke="#1f2147" stroke-width="1.4" stroke-linecap="round"/><circle cx="-11" cy="4" r="2.6" fill="#ff8fb1" opacity=".7"/><circle cx="11" cy="4" r="2.6" fill="#ff8fb1" opacity=".7"/></g>`;
+}
+const mochiIcon=col=>`<svg viewBox="-22 -20 44 38" aria-hidden="true">${mochi(col,0,0)}</svg>`;
+function box(n,cap){
+  const cols=5,rows=Math.ceil(cap/cols),cw=44,ch=42,w=cols*cw+36,h=rows*ch+36;let c='';
+  for(let i=0;i<cap;i++){const r=Math.floor(i/cols),k=i%cols,x=18+k*cw+cw/2,y=18+r*ch+ch/2+2;
+    c+=i<n?mochi(MOCHI[i%MOCHI.length],x,y):`<ellipse cx="${x}" cy="${y+2}" rx="14" ry="11" fill="#000" opacity=".08"/>`}
+  let lines='';for(let k=1;k<cols;k++)lines+=`<line x1="${18+k*cw}" y1="18" x2="${18+k*cw}" y2="${h-18}" stroke="#b97a3d" stroke-width="1.5" opacity=".5"/>`;
+  for(let r=1;r<rows;r++)lines+=`<line x1="18" y1="${18+r*ch}" x2="${w-18}" y2="${18+r*ch}" stroke="#b97a3d" stroke-width="1.5" opacity=".5"/>`;
+  return `<svg viewBox="0 0 ${w} ${h+10}" role="img" aria-label="กล่องโมจิ มี ${n} ลูก"><rect x="4" y="12" width="${w-8}" height="${h-4}" rx="16" fill="#000" opacity=".15"/><rect x="2" y="2" width="${w-4}" height="${h-4}" rx="16" fill="#c98a4b" stroke="#1f2147" stroke-width="3"/><rect x="16" y="16" width="${w-32}" height="${h-32}" rx="8" fill="#f6e3c6" stroke="#1f2147" stroke-width="2"/>${lines}${c}</svg>`;
+}
+
+/* ---------- ภาษาไทย ---------- */
+const VOW=['สามัญ','เอก','โท','ตรี','จัตวา'];
+const TONE=[['ป่า',1],['ไก่',1],['ไข่',1],['บ้าน',2],['พ่อ',2],['แม่',2],['ข้าว',2],['ม้า',3],['น้อง',3],['ช้าง',3],['ร้อน',3],['ค้า',3],['ขา',4],['หมา',4],['สวย',4],['นา',0],['ปู',0],['ลม',0]];
+const MAAT=['แม่กก','แม่กด','แม่กบ','แม่กน','แม่กม','แม่เกย','แม่เกอว','แม่กง'];
+const MW=[['เมฆ',0],['โรค',0],['สุข',0],['ครุฑ',1],['บาตร',1],['พิษ',1],['เพชร',1],['รส',1],['ลาภ',2],['ศพ',2],['กาล',3],['คุณ',3],['บุญ',3],['พร',3],['ธรรม',4],['สวย',5],['เปรี้ยว',6],['ผึ้ง',7]];
+const SPELL=[['สะอาด','สอาด','ซะอาด'],['สบาย','สะบาย','ซบาย'],['มะละกอ','มละกอ','มะลกอ'],['ฉบับ','ฉะบับ','ฉบัป'],['สมุด','สะมุด','สมุต'],['ชนิด','ชะนิด','ชนิต'],['กะทิ','กทิ','กะทิ์'],['บันได','บรรได','บันใด'],['บรรทัด','บันทัด','บรรทัต'],['บันทึก','บรรทึก','บันทืก'],['บรรจุ','บันจุ','บรรจุ์'],['บันเทิง','บรรเทิง','บันเทิ่ง'],['อาทิตย์','อาทิต','อาทิตร์'],['จันทร์','จันท์','จัน'],['ศุกร์','ศุก','สุกร์'],['เสาร์','เสา','เสาว์'],['สัตว์','สัต','สัตร์'],['กรรไกร','กันไกร','กรรไกล'],['ธรรมชาติ','ทำมะชาติ','ธรรมชาด'],['ฤดู','รึดู','ริดู'],['อังกฤษ','อังกริด','อังกฤต']];
+const KT=['ปลา','กลอง','ครู','ขวา','ปลูก','กราบ','แปรง','เกลือ','ใคร','ความ','กว้าง','พระ'];
+const KF=['จริง','ทราย','สร้าง','ศรี','ทราบ','เศร้า','สระ','ไซร้','ทรง'];
+const NAM=['หมู','หนู','หลับ','หวาน','หญิง','อย่า','อยู่','อยาก','ตลาด','ถนน','สนุก','ฉลาด','ขนม','สมุด'];
+const PLAIN=['แม่','บ้าน','ตา','มือ','โต๊ะ','นม','วัว','เด็ก','ยิ้ม','ดิน'];
+const MIXV=[['ด + เ–ะ + ก','เด็ก','เดะก','ดก'],['ร + โ–ะ + ด','รด','โระด','รัด'],['ก + –ัว + น','กวน','กัวน','กน'],['ด + เ–อ + น','เดิน','เดอน','ดอน'],['ม + –ะ + ด','มัด','มะด','มด'],['ล + เ–ะ + ก','เล็ก','เละก','ลัก'],['ต + โ–ะ + ก','ตก','โตะก','ตัก'],['ค + –ัว + ร','ควร','คัวร','คร']];
+const P1='ประกาศ\nโรงเรียนจะจัดงานกีฬาสีในวันศุกร์ เวลา 08.00 น. ขอให้นักเรียนทุกคนแต่งชุดกีฬาตามสีของตนเองมาโรงเรียน และนำขวดน้ำส่วนตัวมาด้วย';
+const P2='โฆษณา\nนมสดตราวัวยิ้ม ดื่มทุกวัน ร่างกายแข็งแรง\nซื้อ 2 กล่อง แถมฟรี 1 กล่อง วันนี้ถึงสิ้นเดือนเท่านั้น';
+const P3='สุนัขตัวหนึ่งคาบกระดูกเดินข้ามสะพาน มองลงไปในน้ำเห็นเงาของตัวเองคาบกระดูกชิ้นใหญ่กว่า จึงอ้าปากจะแย่ง กระดูกที่คาบอยู่จึงตกลงไปในน้ำ ไม่เหลืออะไรเลย';
+const P4='วิธีล้างมือให้สะอาด\n1. เปิดน้ำให้มือเปียก\n2. ถูสบู่ให้ทั่วมือประมาณ 20 วินาที\n3. ล้างสบู่ออกด้วยน้ำสะอาด\n4. เช็ดมือให้แห้ง';
+const rd=(p,q,o)=>({q,o,pic:story(p),say:p.replace(/\n/g,' ')+' '+q});
+const thST=[
+ ['คำว่า “บัณฑิต” ฑ ออกเสียงเป็นเสียงใด',['ด','ท','ต'],'บัณฑิต อ่านว่า บัน-ดิด'],
+ ['คำว่า “มณฑป” ฑ ออกเสียงเป็นเสียงใด',['ด','ท','ฐ'],'มณฑป อ่านว่า มน-ดบ'],
+ ['คำว่า “มณฑล” ฑ ออกเสียงเป็นเสียงใด',['ท','ด','ต'],'มณฑล อ่านว่า มน-ทน'],
+ ['คำว่า “ฤดู” อ่านว่าอย่างไร',['รึ-ดู','ริ-ดู','เรอ-ดู']],
+ ['คำว่า “ฤทธิ์” อ่านว่าอย่างไร',['ริด','รึด','เริด']],
+ ['คำว่า “ฤกษ์” อ่านว่าอย่างไร',['เริก','ริก','รึก']],
+ ['คำว่า “อังกฤษ” อ่านว่าอย่างไร',['อัง-กริด','อัง-กรึด','อัง-เกริด']],
+ ['คำว่า “ธรรม” อ่านว่าอย่างไร',['ทำ','ทัน','ทอ-ระ-มะ'],'รร มีตัวสะกดตาม อ่านเป็นเสียง อะ+ตัวสะกด'],
+ ['คำว่า “กรรไกร” อ่านว่าอย่างไร',['กัน-ไกร','กำ-ไกร','กอ-ระ-ไกร'],'รร ไม่มีตัวสะกดตาม อ่านเป็นเสียง อัน'],
+ ['คำว่า “สวรรค์” อ่านว่าอย่างไร',['สะ-หวัน','สะ-หวำ','สะ-วอ-ระ'],'ค์ เป็นตัวการันต์ ไม่ออกเสียง'],
+ ['คำว่า “สัตว์” ตัวใดไม่ออกเสียง',['ว','ต','ส'],'ว์ มีไม้ทัณฑฆาต เป็นตัวการันต์'],
+ ['คำว่า “จันทร์” ตัวใดไม่ออกเสียง',['ทร','จ','น']],
+ ['ข้อใดเป็นคำที่มีตัวการันต์',['อาทิตย์','บ้าน','ตลาด']],
+ ['ข้อใดเป็นคำที่ไม่ประวิสรรชนีย์ (ไม่มีสระ –ะ แต่ออกเสียง อะ)',['สบาย','มะม่วง','กะทิ']],
+ ['ข้อใดเป็นคำที่ประวิสรรชนีย์ (มีสระ –ะ)',['มะละกอ','ขนม','ฉลาด']],
+ ['ข้อใดออกเสียงวรรณยุกต์ครบ 5 เสียงเรียงถูกต้อง',['กา ก่า ก้า ก๊า ก๋า','กา ก้า ก่า ก๋า ก๊า','ก๋า ก๊า ก้า ก่า กา']],
+ ['คำว่า “ขนม” เป็นคำแบบใด',['อักษรนำ','คำควบกล้ำแท้','คำควบกล้ำไม่แท้'],'อ่านว่า ขะ-หนม'],
+];
+const thGEN=[
+ ()=>{const[w,i]=pick(TONE);return mk(`คำว่า “${w}” มีเสียงวรรณยุกต์ใด`,[VOW[i],...shuf(VOW.filter((_,k)=>k!==i)).slice(0,2)])},
+ ()=>{const[w,i]=pick(TONE);return mk(`คำว่า “${w}” มีเสียงวรรณยุกต์ใด`,[VOW[i],...shuf(VOW.filter((_,k)=>k!==i)).slice(0,2)])},
+ ()=>{const[w,i]=pick(MW);return mk(`คำว่า “${w}” มีตัวสะกดแม่อะไร`,[MAAT[i],...shuf(MAAT.filter((_,k)=>k!==i)).slice(0,2)])},
+ ()=>mk('คำใดเขียนถูกต้อง',pick(SPELL)),
+ ()=>mk('คำใดเขียนถูกต้อง',pick(SPELL)),
+ ()=>{const[f,...o]=pick(MIXV);return mk(`${f} ประสมเป็นคำใด`,o,{pic:big(f),say:'ประสมเป็นคำใด',e:'สระบางตัวเปลี่ยนรูปหรือลดรูปเมื่อมีตัวสะกด'})},
+ ()=>mk('คำใดเป็นคำควบกล้ำแท้',[pick(KT),pick(KF),pick(PLAIN)],{e:'ควบกล้ำแท้ ออกเสียงพยัญชนะ 2 ตัวพร้อมกัน'}),
+ ()=>mk('คำใดเป็นคำควบกล้ำไม่แท้',[pick(KF),pick(KT),pick(PLAIN)],{e:'ควบกล้ำไม่แท้ ไม่ออกเสียง ร หรือ ทร ออกเสียงเป็น ซ'}),
+ ()=>mk('คำใดเป็นอักษรนำ',[pick(NAM),pick(PLAIN),pick(KT)]),
+ ...[['งานกีฬาสีจัดวันอะไร',['วันศุกร์','วันจันทร์','วันเสาร์']],['นักเรียนต้องแต่งกายอย่างไร',['ชุดกีฬาตามสีของตนเอง','ชุดนักเรียน','ชุดไทย']],['นักเรียนต้องนำอะไรมาด้วย',['ขวดน้ำส่วนตัว','ขนม','ลูกบอล']]].map(([q,o])=>()=>mk(q,o,rd(P1,q,o))),
+ ...[['ข้อความนี้โฆษณาสินค้าอะไร',['นมสด','น้ำผลไม้','ขนมปัง']],['ถ้าซื้อ 2 กล่อง จะได้นมทั้งหมดกี่กล่อง',['3 กล่อง','2 กล่อง','4 กล่อง']],['โฆษณามีจุดประสงค์เพื่ออะไร',['ชักชวนให้ซื้อสินค้า','สอนวิธีทำอาหาร','เล่านิทาน']]].map(([q,o])=>()=>mk(q,o,rd(P2,q,o))),
+ ...[['สุนัขเห็นอะไรในน้ำ',['เงาของตัวเอง','สุนัขตัวอื่นจริง ๆ','ปลา']],['นิทานเรื่องนี้สอนว่าอย่างไร',['อย่าโลภ','ควรว่ายน้ำให้เป็น','ควรกินกระดูก']],['ตอนจบ สุนัขเป็นอย่างไร',['ไม่เหลือกระดูกเลย','ได้กระดูก 2 ชิ้น','ได้กระดูกชิ้นใหญ่']]].map(([q,o])=>()=>mk(q,o,rd(P3,q,o))),
+ ...[['ขั้นตอนแรกของการล้างมือคืออะไร',['เปิดน้ำให้มือเปียก','ถูสบู่','เช็ดมือให้แห้ง']],['ควรถูสบู่นานประมาณเท่าไร',['20 วินาที','2 วินาที','20 นาที']],['ข้อความนี้เป็นข้อความประเภทใด',['คำแนะนำ','โฆษณา','คำขวัญ']]].map(([q,o])=>()=>mk(q,o,rd(P4,q,o))),
+ ()=>mk('ข้อใดเป็นคำขวัญ',['ประหยัดน้ำ ประหยัดไฟ ช่วยชาติได้','วันนี้ฝนตกหนัก','ฉันชอบกินข้าวผัด']),
+ ()=>mk('ประกาศมีไว้เพื่ออะไร',['แจ้งข่าวสารให้คนจำนวนมากรู้','เล่าเรื่องสนุก','ร้องเพลง']),
+];
+
+/* ---------- คณิตศาสตร์ (หาร) ---------- */
+const divA=()=>{const b=2+R(8),q=2+R(11);return[b*q,b,q]};
+const divR=()=>{const b=2+R(8),q=2+R(11),r=1+R(b-1);return[b*q+r,b,q,r]};
+const qr=(q,r)=>`ผลหาร ${q} เศษ ${r}`;
+const near=(n,lo=0)=>shuf([n+1,n-1,n+2,n-2].filter(x=>x>=lo&&x!==n)).slice(0,2);
+const WPA=[['มีขนม {a} ชิ้น แบ่งให้เด็ก {b} คน คนละเท่า ๆ กัน ได้คนละกี่ชิ้น','ชิ้น'],['ครูมีดินสอ {a} แท่ง แจกนักเรียนคนละ {b} แท่ง แจกได้กี่คน','คน'],['มีไข่ {a} ฟอง ใส่กล่อง กล่องละ {b} ฟอง ได้กี่กล่อง','กล่อง'],['ปลูกต้นไม้ {a} ต้น แบ่งเป็น {b} แถว แถวละเท่า ๆ กัน แถวละกี่ต้น','ต้น']];
+const WPR=[['มีส้ม {a} ผล ใส่ถุง ถุงละ {b} ผล ได้กี่ถุง เหลือกี่ผล','ถุง','ผล'],['มีลูกอม {a} เม็ด แบ่งให้เพื่อน {b} คน คนละเท่า ๆ กัน ได้คนละกี่เม็ด เหลือกี่เม็ด','เม็ด','เม็ด'],['มีดอกไม้ {a} ดอก จัดแจกัน แจกันละ {b} ดอก ได้กี่แจกัน เหลือกี่ดอก','แจกัน','ดอก']];
+const mathST=[
+ ['การหารลงตัว หมายถึงอะไร',['หารแล้วไม่มีเศษ (เศษ 0)','หารแล้วมีเศษ','หารไม่ได้']],
+ ['เศษของการหาร ต้องเป็นอย่างไร',['น้อยกว่าตัวหาร','มากกว่าตัวหาร','เท่ากับตัวหาร']],
+ ['ข้อใดใช้ตรวจคำตอบของ 35 ÷ 5 = 7',['7 × 5 = 35','7 + 5 = 12','35 − 7 = 28']],
+ ['ข้อใดใช้ตรวจคำตอบของ 23 ÷ 4 = 5 เศษ 3',['(5 × 4) + 3 = 23','5 × 3 = 15','23 − 4 = 19']],
+];
+const mathGEN=[
+ ()=>{const[a,b,q]=divA();return mk(`${a} ÷ ${b} = ?`,[String(q),...near(q,1).map(String)],{pic:big(`${a} ÷ ${b}`),say:`${a} หารด้วย ${b} ได้เท่าไร`,e:`เพราะ ${b} × ${q} = ${a}`})},
+ ()=>{const[a,b,q]=divA();return mk(`${a} ÷ ${b} = ?`,[String(q),...near(q,1).map(String)],{pic:big(`${a} ÷ ${b}`),say:`${a} หารด้วย ${b} ได้เท่าไร`,e:`เพราะ ${b} × ${q} = ${a}`})},
+ ()=>{const[a,b,q,r]=divR();return mk(`${a} ÷ ${b} ได้ผลหารและเศษเท่าไร`,[qr(q,r),qr(q-1,r+b),qr(q+1,r)],{pic:big(`${a} ÷ ${b}`),say:`${a} หารด้วย ${b} ได้ผลหารและเศษเท่าไร`,e:`${b} × ${q} = ${b*q} เหลือเศษ ${r} (เศษต้องน้อยกว่า ${b})`})},
+ ()=>{const[a,b,q,r]=divR();return mk(`${a} ÷ ${b} ได้ผลหารและเศษเท่าไร`,[qr(q,r),qr(q-1,r+b),qr(q,r+1<b?r+1:r-1)],{pic:big(`${a} ÷ ${b}`),say:`${a} หารด้วย ${b} ได้ผลหารและเศษเท่าไร`,e:`${b} × ${q} = ${b*q} เหลือเศษ ${r}`})},
+ ()=>{const[a,b]=divA(),[c,d]=divR(),[e,f]=divR();return mk('การหารข้อใดลงตัว',[`${a} ÷ ${b}`,`${c} ÷ ${d}`,`${e} ÷ ${f}`])},
+ ()=>{const[a,b]=divR(),[c,d]=divA(),[e,f]=divA();return mk('การหารข้อใดไม่ลงตัว',[`${a} ÷ ${b}`,`${c} ÷ ${d}`,`${e} ÷ ${f}`])},
+ ()=>{const[a,b,q]=divA(),t=R(4);const forms=[[`□ × ${b} = ${a}`,q],[`${a} ÷ □ = ${q}`,b],[`□ ÷ ${b} = ${q}`,a],[`${b} × □ = ${a}`,q]];const[f,ans]=forms[t];return mk('□ แทนจำนวนใด',[String(ans),...near(ans,1).map(String)],{pic:big(f),say:'สี่เหลี่ยมแทนจำนวนใด'})},
+ ()=>{const x=12+R(60),y=10+R(30),t=R(2);const f=t?`□ + ${y} = ${x+y}`:`${x+y} − □ = ${x}`,ans=t?x:y;return mk('□ แทนจำนวนใด',[String(ans),String(x+y+(t?y:x)),...near(ans,1).map(String)].slice(0,3),{pic:big(f),say:'สี่เหลี่ยมแทนจำนวนใด'})},
+ ()=>{const[t,u]=pick(WPA),[a,b,q]=divA();return mk(t.replace('{a}',a).replace('{b}',b),[q+' '+u,...near(q,1).map(x=>x+' '+u)],{e:`${a} ÷ ${b} = ${q}`})},
+ ()=>{const[t,u]=pick(WPA),[a,b,q]=divA();return mk(t.replace('{a}',a).replace('{b}',b),[q+' '+u,...near(q,1).map(x=>x+' '+u)],{e:`${a} ÷ ${b} = ${q}`})},
+ ()=>{const[t,u,v]=pick(WPR),[a,b,q,r]=divR();const s=(q,r)=>`${q} ${u} เหลือ ${r} ${v}`;return mk(t.replace('{a}',a).replace('{b}',b),[s(q,r),s(q+1,0),s(q-1,r+b)],{e:`${a} ÷ ${b} = ${q} เศษ ${r}`})},
+ ()=>{const b=3+R(4),q=4+R(6),r=1+R(b-1),a=b*q+r;return mk(`นักเรียน ${a} คน นั่งโต๊ะละ ${b} คน ต้องใช้โต๊ะอย่างน้อยกี่ตัว`,[`${q+1} ตัว`,`${q} ตัว`,`${q+2} ตัว`],{e:`${a} ÷ ${b} = ${q} เศษ ${r} คนที่เหลือ ${r} คน ต้องใช้โต๊ะเพิ่มอีก 1 ตัว`})},
+];
+
+/* ---------- Mathematics ---------- */
+const NAMES=[['Ann','Ben'],['Mia','Tom'],['Lily','Sam']];
+const ITEMS=[['pen',12,35],['book',40,95],['toy car',30,80],['ice cream',15,30],['sandwich',25,45],['ruler',10,25]];
+const bag=()=>{const pool=[1,2,5,10,20,50,100];let it=[],s=0;const n=2+R(3);for(let i=0;i<n;i++){const v=pick(pool);if(s+v<=200){it.push(v);s+=v}}it.sort((a,b)=>b-a);return[it,s]};
+const tw=(h,m)=>`${pad(h)}:${pad(m)}`;
+const PART=[['in the morning',6,11,0],['in the afternoon',1,5,12],['in the evening',6,10,12]];
+const mathsST=[
+ ['How many minutes are in 1 hour?',['60','100','24']],
+ ['How many hours are in 1 day?',['24','12','60']],
+ ['How many days are in 1 week?',['7','5','10']],
+ ['How many months are in 1 year?',['12','10','52']],
+ ['How many seconds are in 1 minute?',['60','100','30']],
+ ['How many days are in 1 year (not a leap year)?',['365','366','300']],
+ ['2 hours = ___ minutes',['120','200','60']],
+ ['Half an hour = ___ minutes',['30','50','15']],
+ ['A quarter of an hour = ___ minutes',['15','25','45']],
+ ['Which is the longest?',['1 week','1 day','1 hour']],
+ ['Which is the shortest?',['1 second','1 minute','1 hour']],
+ ['What is 00:00 called?',['midnight','midday','morning']],
+ ['What time is midday in the 24-hour clock?',['12:00','00:00','24:00']],
+];
+const mathsGEN=[
+ ()=>{const[p,lo,hi,add]=pick(PART),h=lo+R(hi-lo+1),m=R(2)*30;const ok=tw(h+add,m),o1=tw(add?h:h+12,m),o2=tw(h+add,30-m);return mk(`It is ${m?'half past '+h:h+" o'clock"} ${p}. What is the time in the 24-hour clock?`,[ok,o1,o2],{pic:clock(h,m)+`<span class="tag">${p}</span>`,e:add?`ตอนบ่าย/เย็น ให้บวก 12 : ${h} + 12 = ${h+12}`:'ตอนเช้า ใช้ตัวเลขเดิม'})},
+ ()=>{const[p,lo,hi,add]=pick(PART),h=lo+R(hi-lo+1),m=R(2)*30;const w=(hh,mm,pp)=>`${mm?'half past '+hh:hh+" o'clock"} ${pp}`;const other=add?'in the morning':'in the evening';return mk(`What is ${tw(h+add,m)} in words?`,[w(h,m,p),w(h,m,other),w(h,30-m,p)],{pic:big(tw(h+add,m)),e:add?`${h+add} − 12 = ${h}`:''})},
+ ()=>{const s=8+R(9),d=1+R(3);return mk(`A class starts at ${tw(s,0)} and finishes at ${tw(s+d,0)}. How long is it?`,[`${d} hour${d>1?'s':''}`,`${d+1} hours`,`${d+12} hours`])},
+ ()=>{const[n1,n2]=pick(NAMES);let A,B;do{A=bag();B=bag()}while(A[1]===B[1]);return mk('Who has more money?',A[1]>B[1]?[n1,n2,'They have the same']:[n2,n1,'They have the same'],{pic:`<div class="grp"><b>${n1}</b>${A[0].map(money).join('')}</div><div class="grp"><b>${n2}</b>${B[0].map(money).join('')}</div>`,e:`${n1}: ${A[1]} baht, ${n2}: ${B[1]} baht`})},
+ ()=>{const[n1,n2]=pick(NAMES);let A,B;do{A=bag();B=bag()}while(A[1]===B[1]);return mk('Who has less money?',A[1]<B[1]?[n1,n2,'They have the same']:[n2,n1,'They have the same'],{pic:`<div class="grp"><b>${n1}</b>${A[0].map(money).join('')}</div><div class="grp"><b>${n2}</b>${B[0].map(money).join('')}</div>`,e:`${n1}: ${A[1]} baht, ${n2}: ${B[1]} baht`})},
+ ()=>{const[i1,i2]=shuf(ITEMS);const p1=i1[1]+R(i1[2]-i1[1]),p2=i2[1]+R(i2[2]-i2[1]),s=p1+p2;return mk(`A ${i1[0]} costs ${p1} baht and a ${i2[0]} costs ${p2} baht. How much do they cost altogether?`,[s+' baht',(s+10)+' baht',(s-10)+' baht'],{e:`${p1} + ${p2} = ${s}`})},
+ ()=>{const it=pick(ITEMS),p=it[1]+R(it[2]-it[1]),have=p<50&&R(2)?50:p<100?100:200,c=have-p;return mk(`You have ${have} baht. You buy a ${it[0]} for ${p} baht. How much change do you get?`,[c+' baht',(c+10)+' baht',(have+p)+' baht'],{e:`${have} − ${p} = ${c}`})},
+ ()=>{const[it,s]=bag();return mk('How much money is there?',[s+' baht',(s+5)+' baht',(s-1)+' baht'],{pic:it.map(money).join(''),e:it.join(' + ')+' = '+s})},
+];
+
+/* ---------- วิทยาศาสตร์ ---------- */
+const sciST=[
+ ['ตัวต่อพลาสติกที่แยกออกแล้วนำมาประกอบเป็นรถได้ แสดงว่าอย่างไร',['วัตถุประกอบจากชิ้นส่วนย่อย แยกและประกอบใหม่ได้','วัตถุละลายได้','วัตถุเปลี่ยนสีได้']],
+ ['ข้อใดแยกชิ้นส่วนแล้วนำมาประกอบเป็นของใหม่ได้',['ตัวต่อพลาสติก','ไข่ต้ม','ขนมปังปิ้ง']],
+ ['น้ำแข็งได้รับความร้อน จะเปลี่ยนเป็นอะไร',['น้ำ (ของเหลว)','หิน','น้ำแข็งก้อนใหญ่ขึ้น']],
+ ['นำน้ำไปแช่ในช่องแช่แข็ง (ทำให้เย็นลง) จะเป็นอย่างไร',['กลายเป็นน้ำแข็ง','เดือด','หายไป']],
+ ['ข้อใดเมื่อทำให้ร้อนแล้ว กลับคืนสภาพเดิมไม่ได้',['ไข่ดิบที่ต้มจนสุก','ช็อกโกแลตที่ละลาย','น้ำแข็งที่ละลาย']],
+ ['ข้อใดกลับคืนสภาพเดิมได้',['ช็อกโกแลตละลาย แล้วนำไปแช่เย็นจนแข็ง','ขนมปังที่ปิ้งจนกรอบ','กระดาษที่ถูกเผา']],
+ ['เทียนไขเมื่อได้รับความร้อนจะเป็นอย่างไร',['ละลาย','แข็งขึ้น','เปลี่ยนเป็นน้ำแข็ง']],
+ ['แรงที่วัตถุต้องสัมผัสกันจึงจะเกิดแรง เรียกว่าอะไร',['แรงสัมผัส','แรงไม่สัมผัส','แรงแม่เหล็ก']],
+ ['ข้อใดเป็นแรงสัมผัส',['การผลักประตู','แม่เหล็กดูดตะปู','ผลไม้หล่นจากต้น']],
+ ['ข้อใดเป็นแรงไม่สัมผัส',['แม่เหล็กดูดคลิปหนีบกระดาษ','เตะลูกบอล','ดึงเชือก']],
+ ['มะม่วงหล่นจากต้นลงสู่พื้น เพราะแรงอะไร',['แรงโน้มถ่วงของโลก','แรงแม่เหล็ก','แรงลมอย่างเดียว']],
+ ['ถูลูกโป่งกับผมแล้วดูดเศษกระดาษได้ เป็นแรงอะไร',['แรงไฟฟ้า (ไฟฟ้าสถิต)','แรงโน้มถ่วงของโลก','แรงเสียดทาน']],
+ ['แรงเสียดทานเป็นแรงชนิดใด',['แรงสัมผัส','แรงไม่สัมผัส','แรงแม่เหล็ก']],
+ ['เตะลูกบอลที่อยู่นิ่ง ลูกบอลจะเป็นอย่างไร',['เคลื่อนที่','หยุดนิ่งเหมือนเดิม','เปลี่ยนสี']],
+ ['รับลูกบอลที่กำลังกลิ้งมา ลูกบอลจะเป็นอย่างไร',['หยุดเคลื่อนที่','เคลื่อนที่เร็วขึ้น','ลอยขึ้นฟ้า']],
+ ['ตีลูกปิงปองที่ลอยมา ลูกปิงปองจะเป็นอย่างไร',['เปลี่ยนทิศทางการเคลื่อนที่','หยุดนิ่งทันที','ละลาย']],
+ ['ออกแรงผลักรถเข็นมากขึ้น รถเข็นจะเป็นอย่างไร',['เคลื่อนที่เร็วขึ้น','เคลื่อนที่ช้าลง','หยุดทันที']],
+ ['แม่เหล็กดูดวัตถุใดได้',['ตะปูเหล็ก','ยางลบ','ช้อนไม้']],
+ ['แม่เหล็กมีกี่ขั้ว',['2 ขั้ว คือ ขั้วเหนือ (N) และขั้วใต้ (S)','1 ขั้ว','4 ขั้ว']],
+];
+const sciGEN=[()=>{const l=pick(['N','S']),r=pick(['N','S']);const fl=l==='N'?'S':'N';const same=fl===r;return mk('แม่เหล็กสองแท่งนี้จะดูดกันหรือผลักกัน',same?['ผลักกัน','ดูดกัน']:['ดูดกัน','ผลักกัน'],{pic:magnets(l,r),e:'ขั้วเหมือนกันผลักกัน ขั้วต่างกันดูดกัน'})}];
+
+/* ---------- Science ---------- */
+const scienceST=[
+ ['Which material is magnetic?',['iron','wood','plastic']],
+ ['Which object will a magnet pick up?',['an iron nail','a rubber band','a glass marble']],
+ ['Which metal is NOT magnetic?',['aluminium foil','an iron nail','a steel paper clip'],'Not all metals are magnetic. Aluminium and copper are not.'],
+ ['A magnet has two poles: north and ___.',['south','east','west']],
+ ['Where is a magnet strongest?',['at the poles (the ends)','in the middle','it is the same everywhere']],
+ ['An electromagnet is made with a battery, a coil of wire and an ___ nail.',['iron','plastic','wooden']],
+ ['How can we make an electromagnet stronger?',['add more coils of wire','use a plastic nail','take away the battery']],
+ ['What happens when we disconnect the battery from an electromagnet?',['it stops being a magnet','it gets stronger','it turns into gold']],
+ ['Which machine uses a big electromagnet?',['a crane in a scrap yard','a pencil sharpener','a wooden chair']],
+ ['Glass in a window lets light through. Glass is ___.',['transparent','opaque','magnetic']],
+ ['You cannot see through wood. Wood is ___.',['opaque','transparent','stretchy']],
+ ['Which material is best for a raincoat?',['plastic','paper','cotton wool']],
+ ['A rubber band can stretch. Rubber is ___.',['flexible','hard','transparent']],
+ ['Why are cooking pots made of metal?',['metal lets heat pass through','metal is soft','metal is transparent']],
+ ['Which material is waterproof?',['plastic','paper','a cotton towel']],
+];
+const scienceGEN=[()=>{const l=pick(['N','S']),r=pick(['N','S']);const fl=l==='N'?'S':'N';const same=fl===r;return mk('Will these two magnets attract or repel?',same?['repel','attract']:['attract','repel'],{pic:magnets(l,r),e:'Same poles repel. Different poles attract.'})}];
+
+/* ---------- English ---------- */
+const engST=[
+ ['Yesterday I ___ to school by bus.',['went','go','goes']],['She ___ TV last night.',['watched','watches','watch']],['We ___ pizza yesterday.',['ate','eat','eated']],['He ___ football last Sunday.',['played','plays','play']],['They ___ a cake for Mum last week.',['made','make','maked']],['I ___ my grandma last weekend.',['visited','visit','visits']],['Did you ___ the film?',['see','saw','seen']],['She didn’t ___ her homework.',['do','did','does']],['My dad ___ a new car last year.',['bought','buyed','buy']],['I ___ happy yesterday.',['was','were','am']],['They ___ at the park last Sunday.',['were','was','are']],['Which word is past simple?',['swam','swim','swimming']],
+ ['I brush my teeth every day. I ___ brush my teeth.',['always','never','sometimes']],['Tom doesn’t like fish. He ___ eats fish.',['never','always','usually']],['Which order is correct (100% → 0%)?',['always, usually, sometimes, never','never, sometimes, usually, always','sometimes, always, never, usually']],['Choose the correct sentence.',['He always plays football.','He plays always football.','Always he football plays.']],['Choose the correct sentence.',['She is never late.','She never is late.','Never she is late.'],'adverb of frequency อยู่หลัง verb to be'],
+ ['An elephant is ___ than a cat.',['bigger','big','biggest']],['A car is ___ than a bike.',['faster','fast','more fast']],['My bag is ___ than your bag.',['heavier','heavyer','more heavy']],['A cheetah is the ___ animal.',['fastest','faster','most fast']],['This book is ___ interesting than that one.',['more','most','much']],['good → better → ___',['best','goodest','better']],['bad → ___ → worst',['worse','bader','badder']],['Ann is 130 cm. Ben is 120 cm. Ann is ___ than Ben.',['taller','shorter','tallest']],
+ ['___ she like cats?',['Does','Do','Is']],['___ they play tennis?',['Do','Does','Are']],['He ___ not eat meat.',['does','do','is']],['Does he swim? Yes, he ___.',['does','do','is']],['Do you like rice? No, I ___.',['don’t','doesn’t','am not']],
+ ['Is she your sister? Yes, ___.',['she is','he is','she does']],['Are they students? No, ___.',['they aren’t','they don’t','he isn’t']],['Can you swim? Yes, I ___.',['can','do','am']],
+ ['___ is your birthday? It’s in May.',['When','Where','What']],['___ do you live? In Bangkok.',['Where','When','What']],['___ is your favourite food? Pizza.',['What','Where','When']],['___ is the cat? It’s under the table.',['Where','When','What']],['___ do you go to bed? At 9 o’clock.',['When','Where','What']],
+ ['one child, two ___',['children','childs','childrens']],['one man, two ___',['men','mans','mens']],['one tooth, two ___',['teeth','tooths','teeths']],['one mouse, two ___',['mice','mouses','mices']],['one foot, two ___',['feet','foots','feets']],
+ ['This is Ben. I like ___.',['him','he','his']],['Mali is my friend. I play with ___.',['her','she','hers']],['The books are on the table. Please give ___ to me.',['them','they','their']],['My mum is a doctor. ___ works at a hospital.',['She','Her','He']],
+];
+
+/* ---------- สังคม ---------- */
+const P='สมเด็จพระพุฒาจารย์ (โต พฺรหฺมรํสี)';
+const soc1ST=[
+ ['ชื่อ “สังกิจจะ” แปลว่าอะไร',['เกี่ยว','ใจดี','กล้าหาญ'],'ตอนเกิด ปลายตะขอของสัปเหร่อเกี่ยวถูกหางตาของเด็ก'],
+ ['สังกิจจะบรรพชาเป็นสามเณรเมื่ออายุเท่าไร',['7 ปี','12 ปี','20 ปี']],
+ ['สามเณรสังกิจจะบวชอยู่ในสำนักของใคร',['พระสารีบุตร','พระราหุล','สมเด็จพระพุฒาจารย์ (โต)']],
+ ['โจรจะจับพระรูปหนึ่งไปทำพิธีบูชาเทวดา สามเณรสังกิจจะทำอย่างไร',['ขอสละชีวิตไปแทน','วิ่งหนี','ต่อสู้กับโจร']],
+ ['ขณะหัวหน้าโจรยกดาบจะฟัน สามเณรสังกิจจะทำอะไร',['นั่งสมาธิแผ่เมตตา','ร้องไห้','หลบหนี']],
+ ['เมื่อหัวหน้าโจรฟันดาบลงที่สามเณร เกิดอะไรขึ้น',['ดาบงอพับ','ดาบหัก','สามเณรหายตัว']],
+ ['ตอนจบเรื่องสามเณรสังกิจจะ โจรทั้งหลายทำอย่างไร',['เลื่อมใส ทิ้งดาบ และขอบวช','จับสามเณรไป','หนีเข้าป่า']],
+ ['ข้อใดเป็นแบบอย่างที่ดีของสามเณรสังกิจจะ',['มีความเสียสละ เมตตา และให้อภัยผู้อื่น','ชอบเอาชนะผู้อื่น','รักความสบาย']],
+ ['ข้อใดเป็นการนำแบบอย่างของสามเณรสังกิจจะไปปฏิบัติ',['ร่วมกิจกรรมจิตอาสาเพื่อส่วนรวม','เก็บของเล่นไว้เล่นคนเดียว','ไม่ยอมช่วยงานห้อง']],
+ ['อารามทูสกชาดก คนเฝ้าสวนให้ใครช่วยรดน้ำต้นไม้แทน',['ฝูงลิง','ฝูงนก','บัณฑิต']],
+ ['ในอารามทูสกชาดก ลิงจ่าฝูงสั่งให้ลิงทำอย่างไรก่อนรดน้ำ',['ถอนต้นไม้ขึ้นมาดูความยาวของราก','รดน้ำให้มาก ๆ','ตัดกิ่งไม้ทิ้ง']],
+ ['ทำไมลิงจึงถอนต้นไม้ขึ้นมาดูราก',['จะรดน้ำตามความยาวราก ไม่ให้เปลืองน้ำ','อยากกินราก','อยากย้ายต้นไม้']],
+ ['อารามทูสกชาดกสอนให้รู้ว่าอย่างไร',['คนไม่ฉลาดแต่อวดรู้ แม้หวังดีก็ทำให้เสียหาย','ความโลภทำให้เดือดร้อน','ควรเสียสละเพื่อผู้อื่น']],
+ ['สุภาษิตใดเข้ากับอารามทูสกชาดก',['ชักใบให้เรือเสีย','โลภมาก ลาภหาย','ซื่อกินไม่หมด คดกินไม่นาน']],
+ ['เวรทำความสะอาดยกโต๊ะออกไปทั้งหมด แล้วจัดกลับที่เดิมไม่ได้ ตรงกับชาดกเรื่องใด',['อารามทูสกชาดก','มหาวาณิชชาดก','ไม่ตรงกับชาดกใดเลย']],
+ ['มหาวาณิชชาดก พ่อค้าตัดกิ่งไม้ทิศตะวันออก แล้วได้อะไร',['น้ำเย็นสะอาด','อาหารและผลไม้','ทองคำ']],
+ ['มหาวาณิชชาดก พ่อค้าตัดกิ่งไม้ทิศใต้ แล้วได้อะไร',['อาหารและผลไม้','น้ำเย็นสะอาด','เสื้อผ้า']],
+ ['ทำไมพ่อค้าจึงคิดโค่นต้นไม้วิเศษทั้งต้น',['เพราะความโลภ อยากได้มากกว่านี้','เพราะต้นไม้บังแดด','เพราะหัวหน้าสั่ง']],
+ ['ในมหาวาณิชชาดก ใครพ่นไฟใส่พ่อค้าที่โลภ',['พญานาค','บัณฑิต','ลิงจ่าฝูง']],
+ ['ในมหาวาณิชชาดก ใครรอดชีวิต',['หัวหน้าพ่อค้า','พ่อค้าทุกคน','ไม่มีใครรอด']],
+ ['คุณธรรมข้อใดทำให้หัวหน้าพ่อค้ารอดพ้นจากอันตราย',['ความไม่โลภ','ความกล้าหาญ','ความขยัน']],
+ ['มหาวาณิชชาดกสอนให้รู้ว่าอย่างไร',['ความโลภนำมาซึ่งความเดือดร้อน','ควรรดน้ำต้นไม้ทุกวัน','ควรเดินทางคนเดียว']],
+ ['สุภาษิตใดเข้ากับมหาวาณิชชาดก',['โลภมาก ลาภหาย','ชักใบให้เรือเสีย','กบในกะลาครอบ']],
+ ['การศึกษาชาดกมีประโยชน์อย่างไร',['ได้ข้อคิดไปใช้ในชีวิตประจำวัน','ได้รู้จักสัตว์แปลก ๆ','ได้เล่นสนุกอย่างเดียว']],
+ [P+' มีนามเดิมว่าอะไร',['โต','สิน','สังกิจจะ']],
+ [P+' เกิดในสมัยรัชกาลใด',['รัชกาลที่ 1','รัชกาลที่ 4','รัชกาลที่ 9']],
+ [P+' บรรพชาเป็นสามเณรเมื่ออายุเท่าไร',['12 ปี','7 ปี','20 ปี']],
+ ['เมื่อได้รับพระราชทานสมณศักดิ์ สมเด็จพระพุฒาจารย์ (โต) ทำอย่างไร',['ปฏิเสธ และออกธุดงค์ เพราะไม่ยึดติด','รีบรับทันที','ขอตำแหน่งที่สูงขึ้น']],
+ ['คุณธรรมของสมเด็จพระพุฒาจารย์ (โต) ข้อใดที่นักเรียนควรทำตาม',['ขยันหมั่นศึกษา','ไม่ยอมแบ่งปัน','ชอบเที่ยวเล่น']],
+ ['สมเด็จพระเจ้าตากสินมหาราช มีพระนามเดิมว่าอะไร',['สิน','โต','ทองดี']],
+ ['สมเด็จพระเจ้าตากสินมหาราชทรงกอบกู้เอกราชได้ในเวลาเท่าไร',['7 เดือน','7 ปี','7 วัน']],
+ ['สมเด็จพระเจ้าตากสินมหาราชทรงทำนุบำรุงพระพุทธศาสนาอย่างไร',['รวบรวมพระไตรปิฎกและบูรณะวัด','สร้างกรุงสุโขทัย','ประดิษฐ์อักษรไทย']],
+ ['สมเด็จพระเจ้าตากสินมหาราชทรงอัญเชิญพระพุทธรูปองค์ใดมาไว้ที่กรุงธนบุรี',['พระแก้วมรกต','พระพุทธชินราช','พระพุทธโสธร']],
+ ['คุณธรรมของสมเด็จพระเจ้าตากสินมหาราชที่ควรเป็นแบบอย่าง',['เสียสละเพื่อชาติบ้านเมือง','ชอบความสบาย','ไม่ชอบช่วยใคร']],
+ ['พระไตรปิฎกมีกี่หมวด',['3 หมวด','4 หมวด','5 หมวด']],
+ ['พระไตรปิฎกประกอบด้วยอะไรบ้าง',['พระวินัยปิฎก พระสุตตันตปิฎก พระอภิธรรมปิฎก','พระพุทธ พระธรรม พระสงฆ์','ทาน ศีล ภาวนา']],
+ ['ศีล 227 ข้อของพระภิกษุ อยู่ในหมวดใด',['พระวินัยปิฎก','พระสุตตันตปิฎก','พระอภิธรรมปิฎก']],
+ ['ชาดกและเรื่องเล่าต่าง ๆ อยู่ในหมวดใดของพระไตรปิฎก',['พระสุตตันตปิฎก','พระวินัยปิฎก','พระอภิธรรมปิฎก']],
+ ['หลักธรรมล้วน ๆ ไม่มีเรื่องเล่าประกอบ อยู่ในหมวดใด',['พระอภิธรรมปิฎก','พระสุตตันตปิฎก','พระวินัยปิฎก']],
+ ['ข้อใดไม่จัดอยู่ในพระไตรปิฎก',['พระรัตนตรัย','พระวินัยปิฎก','พระสุตตันตปิฎก']],
+ ['พระไตรปิฎกมีความสำคัญอย่างไร',['รวบรวมคำสอนของพระพุทธเจ้า','เป็นหนังสือนิทานทั่วไป','เป็นตำราทำอาหาร']],
+ ['พระรัตนตรัย หมายถึงอะไร',['พระพุทธ พระธรรม พระสงฆ์','คัมภีร์ 3 หมวด','ศีล 3 ข้อ'],'พระรัตนตรัย คือ แก้วอันประเสริฐ 3 ประการ'],
+ ['โอวาท 3 มีอะไรบ้าง',['ไม่ทำความชั่ว ทำความดี ทำจิตใจให้บริสุทธิ์','ให้ทาน รักษาศีล ไปเที่ยว','กิน นอน เล่น']],
+ ['หลักธรรมใดเน้นการงดเว้นสิ่งที่ไม่ควรทำ (ไม่ทำความชั่ว)',['เบญจศีล','เบญจธรรม','สังคหวัตถุ 4']],
+ ['เบญจธรรมข้อใดคู่กับศีลข้อ “ไม่พูดโกหกหลอกลวง”',['พูดความจริง ซื่อสัตย์','มีเมตตากรุณา','มีสติ ไม่ประมาท']],
+ ['เบญจธรรมข้อใดคู่กับศีลข้อ “ไม่ฆ่าหรือรังแกสัตว์”',['มีเมตตากรุณา','ประกอบอาชีพสุจริต','พูดความจริง']],
+ ['เบญจธรรมข้อใดคู่กับศีลข้อ “ไม่ดื่มสุรา ไม่เสพสารเสพติด”',['มีสติ ไม่ประมาท','มีเมตตากรุณา','ประกอบอาชีพสุจริต']],
+ ['เบญจธรรมข้อใดคู่กับศีลข้อ “ไม่ลักขโมย”',['ประกอบอาชีพสุจริต','พูดความจริง','มีสติ ไม่ประมาท']],
+ ['หลักธรรมที่ช่วยยึดเหนี่ยวจิตใจของผู้อื่น คือข้อใด',['สังคหวัตถุ 4','ฆราวาสธรรม 4','อัตถะ 3']],
+ ['สังคหวัตถุ 4 ข้อ “ปิยวาจา” หมายถึงอะไร',['พูดจาสุภาพไพเราะ','การให้','ความอดทน']],
+ ['สังคหวัตถุ 4 ข้อ “ทาน” หมายถึงอะไร',['การให้ การแบ่งปัน','พูดไพเราะ','ความอดทน']],
+ ['สังคหวัตถุ 4 ข้อ “อัตถจริยา” หมายถึงอะไร',['ประพฤติตนให้เป็นประโยชน์','การให้','พูดไพเราะ']],
+ ['ฆราวาสธรรม 4 เป็นหลักธรรมสำหรับใคร',['ผู้ครองเรือน','พระภิกษุ','สามเณรเท่านั้น']],
+ ['ฆราวาสธรรม ข้อ “ขันติ” หมายถึงอะไร',['ความอดทน','ความซื่อสัตย์','การเสียสละ']],
+ ['ฆราวาสธรรม ข้อ “สัจจะ” หมายถึงอะไร',['ความซื่อสัตย์ จริงใจ','ความอดทน','การข่มใจ']],
+ ['ฆราวาสธรรม ข้อ “จาคะ” หมายถึงอะไร',['การเสียสละ','การข่มใจ','ความซื่อสัตย์']],
+ ['ฆราวาสธรรม ข้อ “ทมะ” หมายถึงอะไร',['การข่มใจ ควบคุมอารมณ์','การให้','ความจริงใจ']],
+ ['ไม่พูดโกหกหลอกลวงผู้อื่น ตรงกับฆราวาสธรรมข้อใด',['สัจจะ','ทมะ','จาคะ']],
+ ['ตั้งใจเรียน เพื่อนำความรู้ไปประกอบอาชีพ ตรงกับอัตถะ 3 ข้อใด',['อัตตัตถะ (ประโยชน์ตน)','ปรัตถะ (ประโยชน์ผู้อื่น)','อุภยัตถะ (ประโยชน์ทั้งสองฝ่าย)']],
+ ['ไปช่วยทำความสะอาดวัดทุกวันอาทิตย์ ตรงกับอัตถะ 3 ข้อใด',['ปรัตถะ (ประโยชน์ผู้อื่น)','อัตตัตถะ (ประโยชน์ตน)','ไม่ตรงกับข้อใดเลย']],
+ ['มงคล 38 ที่เรียนใน ป.3 มีอะไรบ้าง',['รู้จักให้ พูดจาไพเราะ อยู่ในสิ่งแวดล้อมที่ดี','กิน นอน เล่น','ร้องเพลง เต้นรำ วาดรูป']],
+ ['“ททมาโน ปิโย โหติ” แปลว่าอะไร',['ผู้ให้ย่อมเป็นที่รัก','เปล่งวาจาไพเราะ ให้สำเร็จประโยชน์','ความเพียรทำให้พ้นทุกข์']],
+ ['“โมกฺขํ กลฺยาณิยา สาธุ” แปลว่าอะไร',['เปล่งวาจาไพเราะ ให้สำเร็จประโยชน์','ผู้ให้ย่อมเป็นที่รัก','ความเพียรทำให้พ้นทุกข์']],
+ ['มรรยาทชาวพุทธ คืออะไร',['การแสดงความเคารพ สุภาพ เรียบร้อย เหมาะสม','การแต่งตัวสวย ๆ','การพูดเสียงดัง']],
+ ['นั่งเก้าอี้อยู่ แล้วพระภิกษุเดินผ่าน ควรทำอย่างไร',['ลุกขึ้นยืน ค้อมตัว ประนมมือไหว้','นั่งไขว่ห้าง','เดินหนี']],
+ ['นั่งอยู่กับพื้น แล้วพระภิกษุเดินผ่าน ควรทำอย่างไร',['ไม่ต้องลุก แต่ประนมมือไหว้','ลุกวิ่งไปหา','นอนลง']],
+ ['ผู้หญิงประเคนสิ่งของแด่พระภิกษุอย่างไร',['วางของบนผ้ารับประเคนที่ท่านทอดไว้','ยื่นส่งถึงมือท่าน','โยนให้ท่าน']],
+ ['เมื่อประเคนของเสร็จแล้ว ควรทำอย่างไร',['ไหว้หรือกราบ','เดินหนีทันที','ขอของคืน']],
+ ['สนทนากับพระภิกษุ ผู้ชายควรใช้คำแทนตนเองว่าอะไร',['กระผม','กู','เรา']],
+ ['สนทนากับพระภิกษุ ควรเรียกท่านว่าอะไร',['ท่าน หลวงพ่อ หรือหลวงพี่','เธอ','แก']],
+ ['ไปวัด ควรแต่งกายอย่างไร',['สะอาด เรียบร้อย มิดชิด สีไม่ฉูดฉาด','สีสด ใส่เครื่องประดับเยอะ ๆ','ชุดนอน']],
+ ['ข้อใดเป็นการดูแลรักษาศาสนสถาน',['ไม่ขีดเขียน และช่วยรักษาความสะอาด','เขียนชื่อตัวเองบนกำแพงวัด','ทิ้งขยะในวัด']],
+ ['พุทธมามกะ หมายถึงใคร',['ผู้ประกาศตนว่านับถือพระพุทธศาสนา','พระภิกษุ','ผู้สร้างวัด']],
+ ['ผู้แสดงตนเป็นพุทธมามกะ ต้องมีอายุเท่าไร',['7 ปีบริบูรณ์','20 ปี','1 ปี']],
+ ['การแสดงตนเป็นพุทธมามกะ ต้องทำต่อหน้าใคร',['พระพุทธรูปและพระภิกษุ','เพื่อน ๆ','ครูประจำชั้น']],
+ ['ขั้นตอนแรกของพิธีแสดงตนเป็นพุทธมามกะคืออะไร',['จุดธูปเทียน กล่าวคำบูชาพระรัตนตรัย','กรวดน้ำ รับพร','ถวายเครื่องไทยธรรม']],
+ ['ขั้นตอนสุดท้ายของพิธีแสดงตนเป็นพุทธมามกะคืออะไร',['กรวดน้ำ รับพร','จุดธูปเทียน','กล่าวคำแสดงตน']],
+];
+const soc2ST=[
+ ['การสวดมนต์ไหว้พระ เป็นการปฏิบัติตามโอวาท 3 ข้อใด',['ทำจิตใจให้บริสุทธิ์','ไม่ทำความชั่ว','ทำความดีด้วยการให้ทาน']],
+ ['การสวดมนต์ไหว้พระมีคุณค่าต่อพระพุทธศาสนาอย่างไร',['แสดงความระลึกถึงคุณของพระรัตนตรัย','ทำให้พระพุทธศาสนามีชื่อเสียง','ทำให้มีคนนับถือเพิ่มขึ้น']],
+ ['คำนมัสการพระพุทธเจ้า “นะโม ตัสสะ...” ต้องกล่าวกี่จบ',['3 จบ','1 จบ','5 จบ']],
+ ['“นะโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ” เป็นคำนมัสการใคร',['พระพุทธเจ้า','พระธรรม','พระสงฆ์']],
+ ['คำนมัสการพระรัตนตรัย ต้องกราบกี่ครั้ง',['3 ครั้ง','1 ครั้ง','5 ครั้ง']],
+ ['“อิติปิ โส ภะคะวา...” เป็นบทสรรเสริญคุณของใคร',['พระพุทธเจ้า (พระพุทธคุณ)','พระธรรม (พระธรรมคุณ)','พระสงฆ์ (พระสังฆคุณ)']],
+ ['“สวากขาโต ภะคะวะตา ธัมโม...” เป็นบทสรรเสริญคุณของใคร',['พระธรรม (พระธรรมคุณ)','พระพุทธเจ้า (พระพุทธคุณ)','พระสงฆ์ (พระสังฆคุณ)']],
+ ['“สุปะฏิปันโน ภะคะวะโต สาวะกะสังโฆ...” เป็นบทสรรเสริญคุณของใคร',['พระสงฆ์ (พระสังฆคุณ)','พระธรรม (พระธรรมคุณ)','พระพุทธเจ้า (พระพุทธคุณ)']],
+ ['การแผ่เมตตา คืออะไร',['การตั้งจิตปรารถนาดี ขอให้ผู้อื่นมีความสุข','การให้เงินผู้อื่น','การนอนหลับ']],
+ ['การแผ่เมตตามีประโยชน์ต่อผู้ปฏิบัติอย่างไร',['ลดความเห็นแก่ตัว มีจิตใจอ่อนโยน','ทำให้สุขภาพแข็งแรง','ทำให้มีคนรักมากขึ้น']],
+ ['คำแผ่เมตตา “สัพเพ สัตตา” แปลว่าอะไร',['สัตว์ทั้งหลาย','จงเป็นสุขเถิด','อย่าได้มีเวรแก่กันเลย']],
+ ['“อะเวรา โหนตุ” แปลว่าอะไร',['อย่าได้มีเวรแก่กันและกันเลย','อย่าได้เบียดเบียนกันเลย','สัตว์ทั้งหลาย']],
+ ['“อัพยาปัชฌา โหนตุ” แปลว่าอะไร',['อย่าได้เบียดเบียนซึ่งกันและกันเลย','อย่าได้มีเวรแก่กันเลย','จงมีความสุขกายสุขใจ']],
+ ['“อะนีฆา โหนตุ” แปลว่าอะไร',['อย่าได้มีความทุกข์กายทุกข์ใจเลย','สัตว์ทั้งหลาย','อย่าได้มีเวรแก่กันเลย']],
+ ['“สุขี อัตตานัง ปะริหะรันตุ” แปลว่าอะไร',['จงมีความสุขกายสุขใจ รักษาตนให้พ้นทุกข์ภัย','อย่าได้เบียดเบียนกันเลย','สัตว์ทั้งหลาย']],
+ ['สติ หมายถึงอะไร',['ความระลึกได้ในสิ่งที่ทำ พูด และคิด','ความง่วงนอน','ความเร็วในการวิ่ง']],
+ ['สมาธิ หมายถึงอะไร',['ความตั้งใจมั่น ไม่วอกแวก','การนอนหลับ','การคุยกับเพื่อน']],
+ ['ข้อใดเป็นประโยชน์ของการมีสติ',['รอบคอบ ไม่ประมาท','วิ่งได้เร็วขึ้น','ตัวสูงขึ้น']],
+ ['การฝึกสมาธิมีประโยชน์ต่อนักเรียนอย่างไร',['เข้าใจบทเรียนในหนังสือ','กินข้าวได้มากขึ้น','ไม่ต้องทำการบ้าน']],
+ ['ฝึกสมาธิด้วยการนับลมหายใจ ควรเลือกสถานที่แบบใด',['สงบ ไม่มีเสียงรบกวน','มีเสียงเพลงดัง ๆ','ริมถนน']],
+ ['นั่งขัดสมาธิ วางขาและมืออย่างไร',['ขาขวาทับขาซ้าย มือขวาทับมือซ้าย','ขาซ้ายทับขาขวา มือซ้ายทับมือขวา','เหยียดขาตรง']],
+ ['ฝึกสมาธิแบบ “พุทโธ” หายใจเข้าภาวนาว่าอะไร',['พุท','โธ','หนอ'],'หายใจเข้า “พุท” หายใจออก “โธ”'],
+ ['ฝึกสมาธิแบบ “พุทโธ” หายใจออกภาวนาว่าอะไร',['โธ','พุท','นั่ง']],
+ ['ฝึกเดินอย่างมีสติ ภาวนาว่าอะไร',['เดินหนอ','ยืนหนอ','นอนหนอ']],
+ ['ฝึกยืนอย่างมีสติ ควรยืนอย่างไร',['ยืนตัวตรง ขาชิด มือขวาทับมือซ้าย ก้มหน้าเล็กน้อย','ยืนขาเดียว','ยืนกอดอก เงยหน้า']],
+ ['การฝึกสติโดยการยืน เดิน นั่ง นอน มีประโยชน์อย่างไร',['ทำกิจกรรมในชีวิตประจำวันได้อย่างปลอดภัย','รูปร่างสวยงาม','แข็งแรงโดยไม่ต้องออกกำลังกาย']],
+ ['ฝึกสมาธิในการ “ถาม” ควรถามแบบใด',['ถามในสิ่งที่สงสัยและมีประโยชน์','ถามเรื่องอะไรก็ได้ตลอดเวลา','ไม่ถามเลย']],
+ ['ฝึกสมาธิในการ “เขียน” ควรทำอย่างไร',['บันทึกสิ่งที่ได้จากการฟัง อ่าน คิด เพื่อช่วยจดจำ','วาดรูปเล่นระหว่างเรียน','ลอกงานเพื่อน']],
+ ['มีสมาธิในการฟัง อ่าน คิด ถาม เขียน เป็นประจำ ส่งผลอย่างไร',['ผลการเรียนดีขึ้น','เล่นกีฬาเก่งกว่าเพื่อน','สุขภาพแข็งแรง']],
+ ['ศาสนพิธี คืออะไร',['พิธีกรรมทางศาสนาที่ปฏิบัติสืบต่อกันมา','การแข่งกีฬา','งานวันเกิด']],
+ ['การอาราธนาศีล หมายถึงอะไร',['การเชื้อเชิญพระภิกษุให้มอบศีล','การรับประทานอาหาร','การกรวดน้ำ']],
+ ['การสมาทานศีล หมายถึงอะไร',['การรับเอาศีลที่พระภิกษุมอบให้ไปปฏิบัติ','การนิมนต์พระมาบ้าน','การถวายดอกไม้']],
+ ['คำอาราธนาศีล ขึ้นต้นว่าอย่างไร',['มะยัง ภันเต วิสุง วิสุง...','นะโม ตัสสะ ภะคะวะโต...','สัพเพ สัตตา...']],
+ ['เมื่อเข้าร่วมศาสนพิธี ควรปฏิบัติตนอย่างไร',['สำรวมกิริยาให้สุภาพเรียบร้อย','คุยกันเสียงดัง','นั่งอ่านหนังสือเล่น']],
+ ['ศาสนพิธีมีความสำคัญอย่างไร',['เป็นขนบธรรมเนียมที่ดีงามที่ควรรักษาไว้','ทำให้ได้ของรางวัล','ทำให้ร่ำรวย']],
+ ['โต๊ะหมู่บูชา คืออะไร',['ชุดโต๊ะที่ใช้ตั้งพระพุทธรูปและเครื่องบูชา','โต๊ะกินข้าว','โต๊ะเรียนหนังสือ']],
+ ['ข้อใดไม่ใช่เครื่องประกอบโต๊ะหมู่บูชา',['ตุ๊กตา','พานพุ่มดอกไม้','กระถางธูป']],
+ ['โต๊ะหมู่บูชา หมู่ 5 มีเชิงเทียนกี่คู่',['3 คู่','4 คู่','5 คู่']],
+ ['โต๊ะหมู่บูชา หมู่ 7 มีเชิงเทียนกี่คู่',['4 คู่','3 คู่','5 คู่']],
+ ['โต๊ะหมู่บูชา หมู่ 9 มีเชิงเทียนกี่คู่',['5 คู่','4 คู่','3 คู่']],
+ ['โต๊ะหมู่บูชา หมู่ 9 มีพานพุ่มดอกไม้กี่พาน',['7 พาน','5 พาน','9 พาน']],
+ ['โต๊ะหมู่บูชา หมู่ 5 มีพานพุ่มดอกไม้กี่พาน',['5 พาน','7 พาน','3 พาน']],
+ ['โต๊ะหมู่บูชาทุกแบบมีกระถางธูปกี่กระถาง',['1 กระถาง','2 กระถาง','3 กระถาง']],
+ ['งานใดไม่ต้องจัดโต๊ะหมู่บูชา',['งานประกวดร้องเพลง','งานทำบุญขึ้นบ้านใหม่','งานพิธีมงคลสมรส']],
+ ['การจัดโต๊ะหมู่บูชามีจุดประสงค์เพื่ออะไร',['บูชาพระรัตนตรัย','บูชาครูอาจารย์','ตกแต่งห้องให้สวย']],
+ ['ศาสนวัตถุ คืออะไร',['วัตถุที่เกี่ยวข้องกับศาสนา เป็นที่เคารพบูชา','สถานที่ประกอบพิธีกรรม','ผู้นำทางศาสนา']],
+ ['ศาสนสถาน คืออะไร',['สถานที่ที่สร้างขึ้นเพื่อประกอบพิธีกรรมทางศาสนา','ผู้เผยแผ่ศาสนา','หนังสือศาสนา']],
+ ['ศาสนบุคคล คือใคร',['ผู้เผยแผ่คำสอน และเป็นผู้นำพิธีกรรมทางศาสนา','สิ่งก่อสร้างทางศาสนา','วัตถุทางศาสนา']],
+ ['ศาสนาอิสลามมีศาสนวัตถุคืออะไร',['คัมภีร์อัลกุรอาน','พระพุทธรูป','เทวรูป'],'ศาสนาอิสลามไม่มีศาสนวัตถุอื่น นอกจากคัมภีร์อัลกุรอาน'],
+ ['ศาสนวัตถุของศาสนาคริสต์คืออะไร',['ไม้กางเขน และคัมภีร์ไบเบิล','พระไตรปิฎก','เทวรูป']],
+ ['ศาสนวัตถุของศาสนาพราหมณ์-ฮินดูคืออะไร',['เทวรูป','ไม้กางเขน','พระพุทธรูป']],
+ ['ศาสนวัตถุของศาสนาพุทธคืออะไร',['พระพุทธรูป และพระไตรปิฎก','ไม้กางเขน','คัมภีร์อัลกุรอาน']],
+ ['ศาสนสถานของศาสนาพุทธคืออะไร',['วัด','มัสยิด','โบสถ์คริสต์']],
+ ['ศาสนสถานของศาสนาอิสลามคืออะไร',['มัสยิด','วัด','เทวสถาน']],
+ ['ศาสนสถานของศาสนาคริสต์คืออะไร',['โบสถ์คริสต์','มัสยิด','วัด']],
+ ['ศาสนสถานของศาสนาพราหมณ์-ฮินดูคืออะไร',['เทวสถาน','มัสยิด','โบสถ์คริสต์']],
+ ['ศาสนบุคคลของศาสนาพุทธคือใคร',['พระภิกษุ','อิหม่าม','บาทหลวง']],
+ ['ศาสนบุคคลของศาสนาอิสลามคือใคร',['อิหม่าม','พระภิกษุ','พราหมณ์']],
+ ['ศาสนบุคคลของศาสนาคริสต์คือใคร',['บาทหลวง','อิหม่าม','พราหมณ์']],
+ ['ศาสนบุคคลของศาสนาพราหมณ์-ฮินดูคือใคร',['พราหมณ์','บาทหลวง','พระภิกษุ']],
+ ['“ตรีมูรติ” เกี่ยวข้องกับข้อใด',['เทพเจ้าของศาสนาพราหมณ์-ฮินดู','ศาสนสถานของศาสนาพุทธ','ศาสนบุคคลของศาสนาคริสต์']],
+ ['คัมภีร์ของศาสนาอิสลามคืออะไร',['คัมภีร์อัลกุรอาน','พระไตรปิฎก','คัมภีร์ไบเบิล']],
+ ['คัมภีร์ของศาสนาคริสต์คืออะไร',['คัมภีร์ไบเบิล','พระไตรปิฎก','คัมภีร์อัลกุรอาน']],
+ ['ศาสดาของศาสนาคริสต์คือใคร',['พระเยซู','พระพุทธเจ้า','นบีมุฮัมมัด']],
+ ['ศาสดาของศาสนาอิสลามคือใคร',['นบีมุฮัมมัด','พระเยซู','พระพุทธเจ้า']],
+ ['เมื่อเข้าไปในศาสนสถานของศาสนาอื่น ควรทำอย่างไร',['แต่งกายสุภาพ ไม่พูดเสียงดัง และทำตามกฎของสถานที่','ถ่ายรูปและส่งเสียงดัง','ไม่สนใจกฎของสถานที่']],
+ ['ข้อใดเป็นการปฏิบัติตนที่เหมาะสมต่อศาสนวัตถุ',['ตั้งพระพุทธรูปไว้บนหิ้งหรือโต๊ะหมู่บูชา','วางพระพุทธรูปไว้บนพื้น','ล้อเลียนศาสนวัตถุของศาสนาอื่น']],
+ ['ควรปฏิบัติต่อเพื่อนที่นับถือศาสนาอื่นอย่างไร',['สร้างสัมพันธภาพที่ดีต่อกัน','ชวนให้เปลี่ยนศาสนา','ไม่เล่นด้วย']],
+];
+/* ---------- ประวัติศาสตร์ ---------- */
+const histST=[
+ ['พ่อขุนรามคำแหงมหาราชทรงประดิษฐ์อะไร',['ตัวอักษรไทย (ลายสือไทย)','รถไฟ','ธงชาติ']],
+ ['พ่อขุนรามคำแหงมหาราชเป็นพระมหากษัตริย์ของอาณาจักรใด',['สุโขทัย','อยุธยา','รัตนโกสินทร์']],
+ ['สมเด็จพระนเรศวรมหาราชทรงทำสิ่งใด',['ประกาศอิสรภาพ และทำยุทธหัตถี','ประดิษฐ์อักษรไทย','เลิกทาส']],
+ ['สมเด็จพระเจ้าตากสินมหาราชทรงตั้งกรุงใดเป็นราชธานี',['กรุงธนบุรี','กรุงสุโขทัย','กรุงศรีอยุธยา']],
+ ['ใครทรงสร้างกรุงรัตนโกสินทร์ (กรุงเทพฯ)',['รัชกาลที่ 1','พ่อขุนรามคำแหง','สมเด็จพระนเรศวร']],
+ ['พระบาทสมเด็จพระจุลจอมเกล้าเจ้าอยู่หัว (รัชกาลที่ 5) ทรงทำสิ่งใด',['เลิกทาส','ประดิษฐ์อักษรไทย','ทำยุทธหัตถี']],
+ ['รัชกาลที่ 9 ทรงพระราชทานแนวคิดใด',['เศรษฐกิจพอเพียง','การเลิกทาส','การตั้งกรุงธนบุรี']],
+ ['โครงการฝนหลวงเป็นพระราชดำริของรัชกาลใด',['รัชกาลที่ 9','รัชกาลที่ 1','รัชกาลที่ 5']],
+ ['วันพ่อแห่งชาติ ตรงกับวันที่เท่าไร',['5 ธันวาคม','12 สิงหาคม','13 เมษายน']],
+ ['วันแม่แห่งชาติ ตรงกับวันที่เท่าไร',['12 สิงหาคม','5 ธันวาคม','1 มกราคม']],
+ ['พระมหากษัตริย์รัชกาลปัจจุบันคือรัชกาลที่เท่าไร',['รัชกาลที่ 10','รัชกาลที่ 9','รัชกาลที่ 5']],
+ ['สุนทรภู่มีชื่อเสียงด้านใด',['แต่งกลอน เช่น พระอภัยมณี','ออกรบ','วาดรูป']],
+ ['ท้าวเทพกษัตรีและท้าวศรีสุนทร ป้องกันเมืองใด',['เมืองถลาง (ภูเก็ต)','เมืองโคราช','เมืองสุโขทัย']],
+ ['ท้าวสุรนารี (ย่าโม) เป็นวีรสตรีของจังหวัดใด',['นครราชสีมา','ภูเก็ต','เชียงใหม่']],
+ ['สมเด็จพระศรีสุริโยทัยทรงทำสิ่งใด',['ขี่ช้างออกรบปกป้องพระสวามี','แต่งกลอน','สร้างวัด']],
+ ['เราควรทำอย่างไรเพื่อแสดงความเคารพบุคคลสำคัญของไทย',['เรียนรู้และทำความดีตามแบบอย่าง','ล้อเลียน','ไม่สนใจ']],
+];
+
+/* ---------- ภาษาจีน ---------- */
+const NAT=[['泰国人','tàiguó rén','คนไทย'],['中国人','zhōngguó rén','คนจีน'],['日本人','rìběn rén','คนญี่ปุ่น'],['美国人','měiguó rén','คนอเมริกัน'],['英国人','yīngguó rén','คนอังกฤษ']];
+const EMO=[['开心','kāixīn','ดีใจ มีความสุข','happy'],['难过','nánguò','เสียใจ','sad'],['生气','shēngqì','โกรธ','angry']];
+const cnST=[
+ ['“我是泰国人。” แปลว่าอะไร',['ฉันเป็นคนไทย','ฉันมีความสุขมาก','ฉันเป็นคนจีน'],null,null,{say:'我是泰国人',lang:'zh-CN'}],
+ ['“我很开心。” แปลว่าอะไร',['ฉันมีความสุขมาก','ฉันเป็นคนไทย','ฉันโกรธมาก'],null,null,{say:'我很开心',lang:'zh-CN'}],
+ ['“很” แปลว่าอะไร',['มาก','ไม่','เป็น'],null,null,{say:'很',lang:'zh-CN'}],
+ ['“是” แปลว่าอะไร',['เป็น / คือ','มี','ไป'],null,null,{say:'是',lang:'zh-CN'}],
+ ['“你是哪国人？” แปลว่าอะไร',['คุณเป็นคนชาติอะไร','คุณชื่ออะไร','คุณสบายดีไหม'],null,null,{say:'你是哪国人',lang:'zh-CN'}],
+ ['“泰国” แปลว่าอะไร',['ประเทศไทย','ประเทศจีน','คนไทย'],null,null,{say:'泰国',lang:'zh-CN'}],
+ ['“我” แปลว่าอะไร',['ฉัน','คุณ','เขา'],null,null,{say:'我',lang:'zh-CN'}],
+];
+const cnGEN=[
+ ()=>{const p=pick(NAT),o=shuf(NAT.filter(x=>x!==p)).slice(0,2);return mk(`“${p[0]}” (${p[1]}) แปลว่าอะไร`,[p[2],...o.map(x=>x[2])],{say:p[0],lang:'zh-CN'})},
+ ()=>{const p=pick(NAT),o=shuf(NAT.filter(x=>x!==p)).slice(0,2);const f=x=>`我是${x[0]}`;return mk(`“ฉันเป็น${p[2]}” ภาษาจีนพูดว่าอะไร`,[f(p),...o.map(f)])},
+ ()=>{const p=pick(EMO),o=EMO.filter(x=>x!==p);const f=x=>`${x[0]} ${x[1]}`;return mk('หน้านี้รู้สึกอย่างไร ภาษาจีนพูดว่าอะไร',[f(p),...o.map(f)],{pic:feel(p[3]),say:p[0],lang:'zh-CN'})},
+ ()=>{const p=pick(EMO),o=EMO.filter(x=>x!==p);return mk(`“${p[0]}” (${p[1]}) แปลว่าอะไร`,[p[2],...o.map(x=>x[2])],{say:p[0],lang:'zh-CN'})},
+];
+
+/* ---------- นาฏศิลป์ ---------- */
+const danceST=[
+ ['นาฏยศัพท์ หมายถึงอะไร',['คำเฉพาะที่ใช้เรียกท่ารำ','ชื่อเพลงไทย','ชื่อเครื่องดนตรี']],
+ ['“จีบ” ทำอย่างไร',['นิ้วโป้งจรดข้อแรกของนิ้วชี้ นิ้วอื่นกรีดตึง','กำมือแน่น','แบมือทุกนิ้ว']],
+ ['“ตั้งวง” ทำอย่างไร',['นิ้วทั้งสี่เรียงชิด หัวแม่มือกรีดเข้าหาฝ่ามือ','กำมือ','ชี้นิ้วเดียว']],
+ ['นาฏยศัพท์ข้อใดเป็นส่วนมือ',['จีบ','ก้าวหน้า','กระดกเท้า']],
+ ['นาฏยศัพท์ข้อใดเป็นส่วนขา (เท้า)',['ก้าวข้าง','ตั้งวง','จีบหงาย']],
+ ['“จีบหงาย” คือจีบที่หันฝ่ามือไปทางใด',['หงายฝ่ามือขึ้น','คว่ำฝ่ามือลง','ไขว้หลัง']],
+ ['“จีบคว่ำ” คือจีบที่หันฝ่ามือไปทางใด',['คว่ำฝ่ามือลง','หงายฝ่ามือขึ้น','ชูขึ้นฟ้า']],
+ ['ข้อใดเป็นนาฏยศัพท์ส่วนเท้า',['กระดกเท้า','ตั้งวงบน','จีบส่งหลัง']],
+ ['“ประเท้า” ใช้ส่วนใดของร่างกาย',['เท้า','มือ','ศีรษะ']],
+ ['“ตั้งวงบน” ยกมือไว้ระดับใด',['สูงกว่าศีรษะเล็กน้อย','ระดับเอว','ระดับเข่า']],
+];
+
+/* ---------- Coding · Computer ---------- */
+const codeST=[
+ ['บล็อก “show icon” และ “show string” อยู่ในกลุ่มบล็อกใด',['Basic','Input','Math']],
+ ['บล็อก “on button A pressed” อยู่ในกลุ่มบล็อกใด',['Input','Basic','Music']],
+ ['บล็อก “on shake” อยู่ในกลุ่มบล็อกใด',['Input','Basic','Loops']],
+ ['บล็อก “on start” ทำงานกี่ครั้ง',['ครั้งเดียว ตอนเริ่มโปรแกรม','ทำซ้ำไม่หยุด','ไม่ทำงานเลย']],
+ ['บล็อก “forever” ทำงานอย่างไร',['ทำซ้ำไปเรื่อย ๆ ไม่หยุด','ทำครั้งเดียว','ทำเมื่อกดปุ่ม B']],
+ ['“pick random 1 to 6” ให้ผลลัพธ์แบบใด',['ตัวเลขสุ่ม 1 ถึง 6','เลข 6 ทุกครั้ง','ตัวอักษร A ถึง F']],
+ ['ถ้าจะทำลูกเต๋า ควรใช้บล็อกใด',['pick random 1 to 6','show icon','pause (ms)']],
+ ['“pause (ms) 1000” หยุดรอนานเท่าไร',['1 วินาที','1 นาที','10 วินาที']],
+ ['“show number” ใช้ทำอะไร',['แสดงตัวเลข','เล่นเพลง','รับค่าจากปุ่ม']],
+ ['ขั้นตอนแรกของการรวบรวมข้อมูลคืออะไร',['กำหนดหัวข้อหรือสิ่งที่อยากรู้','ทำสไลด์','พิมพ์งานออกมา']],
+ ['ข้อใดใช้ค้นหาข้อมูลบนอินเทอร์เน็ต',['Google','Paint','Calculator']],
+ ['บันทึกรูปภาพจากเว็บ: คลิกขวาแล้วเลือกคำสั่งใด',['Save image as (บันทึกรูปภาพเป็น)','Delete','Print']],
+ ['ก่อนใช้ข้อมูลจากอินเทอร์เน็ต ควรทำอย่างไร',['ตรวจสอบว่าแหล่งข้อมูลน่าเชื่อถือ','เชื่อทุกเว็บ','คัดลอกทั้งหมดทันที']],
+ ['โปรแกรมใดใช้สร้างงานนำเสนอ',['PowerPoint / Google Slides','Paint','Calculator']],
+ ['เพิ่มสไลด์ใหม่ใช้คำสั่งใด',['New Slide','Delete Slide','Save']],
+ ['สไลด์ที่ดีควรเป็นอย่างไร',['ตัวอักษรอ่านง่าย ข้อความสั้น มีรูปประกอบ','ตัวหนังสือเล็ก ๆ เยอะ ๆ','ไม่มีชื่อเรื่อง']],
+ ['สไลด์แรกของงานนำเสนอควรมีอะไร',['ชื่อเรื่อง (Title slide)','คำขอบคุณ','สไลด์ว่าง']],
+ ['ถ้าต้องการสลับลำดับสไลด์ ทำอย่างไร',['ลากสไลด์ไปวางตำแหน่งใหม่','ลบทิ้งทั้งหมด','ปิดโปรแกรม']],
+];
+
+/* ---------- Wellbeing ---------- */
+const FEEL=['happy','sad','angry','surprised'];
+const wellST=[
+ ['Which is a positive emotion?',['joy','anger','fear']],
+ ['Which is a negative emotion?',['anger','happiness','calm']],
+ ['Emotions can be “caught” from other people. This means ___',['moods can spread from person to person','we get sick','we stop feeling']],
+ ['How can you spread positive emotions?',['smile and say kind words','shout at people','ignore your friends']],
+ ['Your friend is sad. What can you do?',['ask “Are you OK?” and listen','laugh at them','walk away']],
+ ['You feel angry. What is a good thing to do?',['take deep breaths and count to 10','hit something','shout at a friend']],
+ ['Is it OK to feel sad sometimes?',['Yes, all feelings are OK','No, never','Only on Mondays']],
+ ['Which helps you feel calm?',['deep breathing','yelling','running away from class']],
+ ['Saying “thank you” makes other people feel ___',['happy','angry','scared']],
+ ['A kind word can ___ someone’s day.',['brighten','ruin','stop']],
+];
+const wellGEN=[()=>{const k=pick(FEEL);return mk('How does this person feel?',[k,...shuf(FEEL.filter(x=>x!==k)).slice(0,2)],{pic:feel(k)})},()=>{const k=pick(FEEL);return mk('How does this person feel?',[k,...shuf(FEEL.filter(x=>x!==k)).slice(0,2)],{pic:feel(k)})}];
+
+const S=[
+ {id:'th',n:'ภาษาไทย',d:'ฑ ฤ รร บรร/บัน การันต์ วรรณยุกต์ อ่านจับใจความ',lang:'th-TH',st:thST,gen:thGEN},
+ {id:'math',n:'คณิตศาสตร์',d:'หารลงตัว หารไม่ลงตัว ตัวไม่ทราบค่า โจทย์ปัญหา',lang:'th-TH',st:mathST,gen:mathGEN},
+ {id:'sci',n:'วิทยาศาสตร์',d:'แยกและประกอบใหม่ ร้อนขึ้นเย็นลง แรงสัมผัส แรงไม่สัมผัส',lang:'th-TH',st:sciST,gen:sciGEN},
+ {id:'eng',n:'ภาษาอังกฤษ',d:'Past simple, Do/Does, WH-, comparisons, frequency',lang:'en-US',st:engST,gen:[]},
+ {id:'soc',n:'สังคมศึกษา ฉบับ 1',d:'สามเณรสังกิจจะ ชาดก พระไตรปิฎก หลักธรรม มรรยาทชาวพุทธ',lang:'th-TH',st:soc1ST,gen:[]},
+ {id:'soc2',n:'สังคมศึกษา ฉบับ 2',d:'สวดมนต์ แผ่เมตตา สติ สมาธิ ศาสนพิธี ศาสนาต่าง ๆ ในไทย',lang:'th-TH',st:soc2ST,gen:[]},
+ {id:'hist',n:'ประวัติศาสตร์',d:'บุคคลสำคัญของไทย พระมหากษัตริย์ไทย',lang:'th-TH',st:histST,gen:[]},
+ {id:'maths',n:'Mathematics',d:'Money, 24-hour clock, units of time',lang:'en-US',st:mathsST,gen:mathsGEN},
+ {id:'cn',n:'ภาษาจีน',d:'บทที่ 5 我是泰国人 · บทที่ 6 我很开心',lang:'th-TH',st:cnST,gen:cnGEN},
+ {id:'dance',n:'ดนตรี · นาฏศิลป์',d:'นาฏยศัพท์ ส่วนมือ ส่วนขา',lang:'th-TH',st:danceST,gen:[]},
+ {id:'code',n:'Coding · Computer',d:'กลุ่มบล็อก Basic, Input, การสุ่มค่า, งานนำเสนอ',lang:'th-TH',st:codeST,gen:[]},
+ {id:'well',n:'Wellbeing',d:'Moods and emotions, spreading positive emotions',lang:'en-US',st:wellST,gen:wellGEN},
+ {id:'science',n:'Science',d:'Magnets, electromagnets, properties of materials',lang:'en-US',st:scienceST,gen:scienceGEN},
+ {id:'mix',n:'รวมทุกวิชา',d:'สุ่มคละทุกวิชา ทบทวนก่อนวันสอบ',lang:'th-TH',st:[],gen:[]},
+];
+S.forEach((s,i)=>s.c=MOCHI[i%MOCHI.length]);
+
+const fromSt=([q,o,e,pic,x])=>mk(q,o,{e:e||undefined,pic:pic||undefined,...(x||{})});
+const thunks=s=>[...s.st.map(t=>()=>fromSt(t)),...s.gen];
+const key=q=>q.q+'|'+(q.pic||'')+'|'+q.a;
+function make(id,n=10){
+  const out=[],seen=new Set();
+  if(id==='mix'){
+    const subs=S.filter(x=>x.id!=='mix');let g=0;
+    while(out.length<n&&g++<300){const s=pick(subs);const q={lang:s.lang,...pick(thunks(s))()};if(!seen.has(key(q))){seen.add(key(q));out.push(q)}}
+    return out;
+  }
+  const s=S.find(x=>x.id===id);
+  const c=shuf([...s.st.map(t=>()=>fromSt(t)),...s.gen.flatMap(g=>[g,g])]);
+  for(let i=0;out.length<n&&i<c.length*3;i++){const q={lang:s.lang,...c[i%c.length]()};if(!seen.has(key(q))){seen.add(key(q));out.push(q)}}
+  return out;
+}
+
+/* ---------- storage, sound, speech ---------- */
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let ac;
+function tone(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime;(ok?[660,880,1175]:[260,200]).forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*.11;o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+const canSay='speechSynthesis' in window;
+function say(t,lang){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=s.getVoices().find(v=>v.lang.replace('_','-').toLowerCase().startsWith(lang.slice(0,2)));if(v)u.voice=v;u.rate=.9;s.speak(u)}catch(e){}}
+const strip=h=>h.replace(/<[^>]+>/g,'').replace(/___/g,'blank').replace(/□/g,'');
+const stars=x=>x>=9?3:x>=7?2:x>=5?1:0;
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const TK='mochi-total',BK='mochi-best';
+
+/* ---------- views ---------- */
+let st={view:'home'};
+function countdown(){
+  const t=new Date();t.setHours(0,0,0,0);const d=Math.round((new Date(2026,11,22)-t)/864e5);
+  if(d>1)return`<span class="pill">อีก ${d} วันสอบกลางภาค</span>`;
+  if(d===1)return'<span class="pill">พรุ่งนี้สอบแล้ว สู้ ๆ</span>';
+  if(d>=-2)return'<span class="pill">ช่วงสอบ ทบทวนวิชาของพรุ่งนี้</span>';
+  return'';
+}
+function home(){
+  const tot=get(TK,0),best=get(BK,{});
+  return`<header class="top"><div class="wrap"><div><p class="kick">ติวสอบกลางภาค ป.3 · IEP</p><h1>ร้านโมจิความรู้</h1><p>ตอบถูก 1 ข้อ ได้โมจิ 1 ลูก เลือกวิชาแล้วเก็บโมจิใส่กล่องให้เต็ม</p>${countdown()}</div><figure class="bigbox">${box(Math.min(tot,30),30)}<figcaption>สะสมแล้ว <b>${tot}</b> ลูก</figcaption></figure></div></header>
+  <section class="band"><div class="wrap"><h2>เลือกวิชาที่จะเล่น</h2><div class="grid">${S.map(s=>`<button class="subj" data-s="${s.id}">${mochiIcon(s.c)}<span><b>${s.n}</b><small>${s.d}</small></span>${best[s.id]!=null&&stars(best[s.id])?`<em aria-label="ดาวที่ดีที่สุด">${'★'.repeat(stars(best[s.id]))}</em>`:''}</button>`).join('')}</div>
+  <p class="note">คำถามแต่งขึ้นตามหัวข้อสอบที่โรงเรียนแจก ไม่ใช่ข้อสอบจริง · รอบละ 10 ข้อ สุ่มใหม่ทุกครั้ง · กดปุ่มลำโพงเพื่อฟังโจทย์</p></div></section>`;
+}
+function quiz(){
+  const q=st.qs[st.i],done=st.pick!=null,s=S.find(x=>x.id===st.sub);
+  const dots=st.qs.map((_,k)=>`<i class="${k<st.i||(k===st.i&&done)?(st.res[k]?'ok':'no'):k===st.i?'on':''}"></i>`).join('');
+  const opts=q.opts.map((o,k)=>{let c='';if(done){if(o===q.a)c='right';else if(k===st.pick)c='wrong'}return`<button class="opt ${c}" data-k="${k}"${done?' disabled':''}>${o}</button>`}).join('');
+  const ok=done&&q.opts[st.pick]===q.a,nx=st.i+1<st.qs.length?'ข้อต่อไป ›':'ดูผล ›';
+  const fb=!done?'':ok?`<div class="fb ok" role="status"><b>เก่งมาก!</b> ได้โมจิเพิ่ม 1 ลูก${q.e?`<span>${q.e}</span>`:''}<button id="next" class="go">${nx}</button></div>`
+   :`<div class="fb no" role="status"><b>ยังไม่ถูกนะ</b> คำตอบที่ถูกคือ “${q.a}”${q.e?`<span>${q.e}</span>`:''}<button id="next" class="go">${nx}</button></div>`;
+  return`<div class="bar"><button id="home" class="ghost">‹ เลือกวิชา</button><b>${st.fix?'ฝึกข้อที่ผิด · ':''}${s.n}</b><span class="prog" aria-label="ข้อ ${st.i+1} จาก ${st.qs.length}">${dots}</span></div>
+  <section class="band"><div class="play"><div class="card"><p class="num">ข้อ ${st.i+1} จาก ${st.qs.length}</p>
+  <div class="qrow"><h2 class="q">${q.q}</h2>${canSay?`<button id="say" class="say" aria-label="อ่านโจทย์ออกเสียง">${SPK}</button>`:''}</div>
+  ${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="opts">${opts}</div>${fb}</div>
+  <aside class="side">${box(st.score,10)}<p>โมจิรอบนี้ <b>${st.score}</b> ลูก</p></aside></div></section>`;
+}
+function end(){
+  const n=st.qs.length,s=st.score,x=stars(s*10/n),sub=S.find(v=>v.id===st.sub);
+  const msg=x===3?'สุดยอด! พร้อมสอบวิชานี้แล้ว':x===2?'เก่งมาก อีกนิดเดียวจะได้ 3 ดาว':x===1?'ดีแล้ว ลองฝึกข้อที่ผิดอีกรอบนะ':'ไม่เป็นไร ค่อย ๆ ฝึกข้อที่ผิด แล้วลองใหม่';
+  return`<div class="bar"><button id="home" class="ghost">‹ เลือกวิชา</button><b>${sub.n}</b></div>
+  <section class="band"><div class="endv"><figure>${box(s,10)}</figure><div><p class="num">${st.fix?'ฝึกข้อที่ผิด':'จบรอบแล้ว'}</p><h1>ได้โมจิ ${s} จาก ${n} ลูก</h1><p class="stars" aria-label="${x} ดาว">${'★'.repeat(x)}${'☆'.repeat(3-x)}</p><p>${msg}</p>
+  <div class="btns"><button id="again" class="go">เล่นวิชานี้อีกรอบ</button>${st.wrong.length?`<button id="fix" class="alt">ฝึกข้อที่ผิด (${st.wrong.length} ข้อ)</button>`:''}<button id="home2" class="ghost">เลือกวิชาอื่น</button></div></div></div></section>`;
+}
+function render(){$('#app').innerHTML=st.view==='quiz'?quiz():st.view==='end'?end():home()}
+function begin(sub,qs,fix){st={view:'quiz',sub,qs:qs||make(sub),i:0,pick:null,score:0,res:[],wrong:[],fix:!!fix};render();scrollTo(0,0)}
+$('#app').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){begin(b.dataset.s);return}
+  if(b.id==='home'||b.id==='home2'){try{speechSynthesis.cancel()}catch(x){}st={view:'home'};render();scrollTo(0,0);return}
+  if(b.id==='say'){const q=st.qs[st.i];say(q.say||strip(q.q),q.lang||'th-TH');return}
+  if(b.dataset.k!=null&&st.pick==null){
+    const k=+b.dataset.k,q=st.qs[st.i],ok=q.opts[k]===q.a;
+    st.pick=k;st.res[st.i]=ok?1:0;
+    if(ok){st.score++;put(TK,get(TK,0)+1)}else st.wrong.push(q);
+    tone(ok);render();const nx=$('#next');if(nx)nx.focus({preventScroll:true});return;
+  }
+  if(b.id==='next'){
+    st.i++;st.pick=null;
+    if(st.i>=st.qs.length){st.view='end';if(!st.fix){const best=get(BK,{}),v=st.score*10/st.qs.length;if(best[st.sub]==null||v>best[st.sub]){best[st.sub]=v;put(BK,best)}}}
+    render();scrollTo(0,0);return;
+  }
+  if(b.id==='again'){begin(st.sub);return}
+  if(b.id==='fix'){begin(st.sub,st.wrong.map(q=>({...q,opts:shuf(q.opts)})),true);return}
+});
+function start(d){if(d&&d.view)st=d;render()}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

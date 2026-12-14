@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ร้านขนมความรู้</title>
+<meta name="claude:search" content="เกมติวสอบสำหรับเด็ก ป.1 แบบตอบคำถามหลายตัวเลือก ครอบคลุมภาษาไทย คณิตศาสตร์ Mathematics วิทยาศาสตร์ Science English สังคม ภาษาจีน และ Coding ตอบถูกแล้วได้ขนมใส่โหล มีนาฬิกา เหรียญ ไม้บรรทัด และตารางหุ่นยนต์ให้ดู พร้อมปุ่มอ่านออกเสียง A colourful candy-jar quiz game for first graders, like a flashcard trivia game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff0f4,#1d0b22);--ink:light-dark(#2b1030,#fbe9f0);--card:light-dark(#ffffff,#2c1233);--line:light-dark(#f4c6d5,#4a2353);--rasp:light-dark(#d81b60,#a3134a);--lem:#ffd23f;--mint:light-dark(#2fbf8f,#35d09c);--soft:light-dark(#6b4a70,#d6b8db)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Mali,"Noto Sans Thai","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--lem);outline-offset:3px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:.1em 0 .3em}
+h2{font-size:24px;line-height:1.25;margin:0 0 16px}
+
+.top{background:var(--rasp);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.kick{margin:0;font-weight:600;opacity:.9}
+.top p{font-size:19px;max-width:30em}
+.pill{display:inline-block;background:var(--lem);color:#2b1030;font-weight:700;border-radius:999px;padding:8px 18px;font-size:19px}
+.bigjar{margin:0;text-align:center}
+.bigjar svg{width:min(100%,300px);height:auto}
+.bigjar figcaption{font-size:19px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.subj{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 14px;min-height:84px;position:relative}
+.subj:hover{border-color:var(--rasp)}
+.subj svg{flex:none;width:58px;height:40px}
+.subj b{display:block;font-size:19px;line-height:1.2}
+.subj small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
+.subj em{position:absolute;top:6px;right:12px;font-style:normal;color:#e0a100;font-size:15px}
+.note{color:var(--soft);font-size:14px;margin-top:20px}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--rasp);color:#fff;padding:10px max(5vw,16px)}
+.bar b{font-size:19px}
+.ghost{background:transparent;border:2px solid currentColor;border-radius:999px;padding:8px 16px;min-height:44px}
+.prog{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.prog i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.3);display:block}
+.prog i.on{background:#fff}.prog i.ok{background:var(--lem)}.prog i.no{background:#2b1030}
+
+.play{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;max-width:1100px;margin:0 auto;align-items:start}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,3vw,32px);border:3px solid var(--line)}
+.num{margin:0 0 6px;color:var(--soft);font-size:15px}
+.qrow{display:flex;gap:12px;align-items:flex-start}
+.q{flex:1;font-size:clamp(22px,3.4vw,30px);line-height:1.35;margin:0 0 14px}
+.say{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--lem);color:#2b1030;display:grid;place-items:center}
+.say svg{width:26px;height:26px}
+.pic{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:6px 0 18px;padding:14px;border-radius:20px;background:light-dark(#fff6f9,#24102a)}
+.pic svg{max-width:100%;height:auto}
+.emo{font-size:64px;line-height:1}
+.story{font-size:20px;line-height:1.8;margin:0;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chips span{background:var(--lem);color:#2b1030;border-radius:14px;padding:6px 16px;font-size:24px;font-weight:600}
+.vert{display:inline-grid;font-size:44px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums;padding:0 10px}
+.vert div{display:flex;gap:18px;justify-content:space-between}
+.vert i{font-style:normal;width:1ch}
+.vert .ln{border-top:5px solid currentColor;color:var(--rasp)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.opt{background:var(--bg);border:3px solid var(--line);border-radius:20px;padding:14px 16px;min-height:64px;font-size:22px;font-weight:600;line-height:1.3}
+.opt:not(:disabled):hover{border-color:var(--rasp)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--mint);border-color:var(--mint);color:#06281c}
+.opt.wrong{border-color:var(--rasp);text-decoration:line-through;opacity:.75}
+.arw{font:700 30px/1 system-ui,sans-serif;letter-spacing:2px}
+.fb{margin-top:16px;border-radius:20px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:18px}
+.fb.ok{background:light-dark(#d9f7ea,#103626)}
+.fb.no{background:light-dark(#ffe1ea,#43102a)}
+.fb b{font-size:21px}
+.fb span{flex:1 1 100%}
+.go{background:var(--rasp);color:#fff;border:0;border-radius:999px;padding:12px 24px;min-height:48px;font-size:19px;font-weight:700;margin-left:auto}
+.alt{background:var(--lem);color:#2b1030;border:0;border-radius:999px;padding:12px 24px;min-height:48px;font-size:19px;font-weight:700}
+.side{text-align:center;position:sticky;top:12px}
+.side svg{width:100%;height:auto}
+.side p{margin:4px 0;font-size:18px}
+
+.endv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;max-width:1000px;margin:0 auto}
+.endv figure{margin:0}.endv svg{width:100%;max-width:320px;height:auto;display:block;margin:auto}
+.stars{font-size:48px;color:#e0a100;margin:0;letter-spacing:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btns .go{margin-left:0}
+.btns .ghost{color:var(--ink)}
+
+@media(max-width:760px){
+ .top .wrap{grid-template-columns:minmax(0,1fr) 150px}
+ .top p{font-size:17px}
+ .play{grid-template-columns:minmax(0,1fr)}
+ .side{display:none}
+ .endv{grid-template-columns:minmax(0,1fr)}
+ .endv svg{max-width:200px}
+}
+@media(max-width:460px){.top .wrap{grid-template-columns:minmax(0,1fr)}.bigjar svg{width:180px}}
+@media(prefers-reduced-motion:no-preference){.opt,.subj{transition:border-color .15s}.fb{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.4}}}
+</style>
+</head>
+<body>
+<main id="app"><p class="band">กำลังเปิดร้านขนม…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=n=>Math.floor(Math.random()*n);
+const pick=a=>a[R(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const mk=(q,opts,x={})=>({q,a:opts[0],opts:shuf(uniq(opts)),...x});
+const CANDY=['#e8336d','#ff8a3d','#ffd23f','#2fbf8f','#33a1fd','#8b5cf6','#ff6fb5','#17a398','#f25c54'];
+
+/* ---------- pictures ---------- */
+const sin=Math.sin,cos=Math.cos,rad=d=>d*Math.PI/180;
+function clock(h,m){
+  let n='';for(let i=1;i<=12;i++){const a=rad(i*30);n+=`<text x="${(60+43*sin(a)).toFixed(1)}" y="${(60-43*cos(a)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2b1030">${i}</text>`}
+  const hr=rad(((h%12)+m/60)*30),mn=rad(m*6);
+  return `<svg viewBox="0 0 120 120" width="190" height="190" role="img" aria-label="นาฬิกา"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#2b1030" stroke-width="4"/>${n}<line x1="60" y1="60" x2="${(60+40*sin(mn)).toFixed(1)}" y2="${(60-40*cos(mn)).toFixed(1)}" stroke="#2b1030" stroke-width="3.5" stroke-linecap="round"/><line x1="60" y1="60" x2="${(60+26*sin(hr)).toFixed(1)}" y2="${(60-26*cos(hr)).toFixed(1)}" stroke="#d81b60" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="60" r="4.5" fill="#2b1030"/></svg>`;
+}
+function money(v){
+  if(v>=20){const c={20:'#4caf50',50:'#3d7bd9',100:'#e0483e'}[v];
+    return `<svg viewBox="0 0 110 58" width="120" height="63"><rect x="2" y="2" width="106" height="54" rx="6" fill="${c}" stroke="#2b1030" stroke-width="2"/><rect x="10" y="10" width="90" height="38" rx="4" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><text x="55" y="31" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#fff">${v}</text><text x="55" y="47" text-anchor="middle" font-size="8" fill="#fff">บาท</text></svg>`}
+  const ring=v===10?'#c9ccd1':v===2?'#e6c35c':'#d4d7dc',core=v===10?'#e6b84a':ring;
+  return `<svg viewBox="0 0 60 60" width="64" height="64"><circle cx="30" cy="30" r="27" fill="${ring}" stroke="#2b1030" stroke-width="2"/><circle cx="30" cy="30" r="${v===10?18:22}" fill="${core}"/><text x="30" y="27" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="#2b1030">${v}</text><text x="30" y="43" text-anchor="middle" font-size="8" fill="#2b1030">บาท</text></svg>`;
+}
+const SH={
+ 'วงกลม':'<circle cx="60" cy="50" r="40"/>',
+ 'สามเหลี่ยม':'<polygon points="60,8 108,92 12,92"/>',
+ 'สี่เหลี่ยมจัตุรัส':'<rect x="18" y="8" width="84" height="84"/>',
+ 'สี่เหลี่ยมผืนผ้า':'<rect x="4" y="26" width="112" height="52"/>',
+ 'วงรี':'<ellipse cx="60" cy="50" rx="54" ry="32"/>'};
+const shape=k=>`<svg viewBox="0 0 120 100" width="180" height="150"><g fill="#33a1fd" stroke="#2b1030" stroke-width="4" stroke-linejoin="round">${SH[k]}</g></svg>`;
+function pencil(x,y,len,col){
+  return `<rect x="${x}" y="${y}" width="10" height="16" fill="#ff8fb1" stroke="#2b1030" stroke-width="1.5"/><rect x="${x+10}" y="${y}" width="${len-26}" height="16" fill="${col}" stroke="#2b1030" stroke-width="1.5"/><polygon points="${x+len-16},${y} ${x+len},${y+8} ${x+len-16},${y+16}" fill="#f6d7a7" stroke="#2b1030" stroke-width="1.5"/><polygon points="${x+len-5},${y+5.2} ${x+len},${y+8} ${x+len-5},${y+10.8}" fill="#2b1030"/>`;
+}
+function ruler(n){
+  const u=22,w=14*u+20;let t='';
+  for(let i=0;i<=13;i++){const x=10+i*u;t+=`<line x1="${x}" y1="40" x2="${x}" y2="54" stroke="#2b1030" stroke-width="2"/><text x="${x}" y="68" text-anchor="middle" font-size="12" fill="#2b1030">${i}</text>`;if(i<13)t+=`<line x1="${x+u/2}" y1="40" x2="${x+u/2}" y2="47" stroke="#2b1030" stroke-width="1.2"/>`}
+  return `<svg viewBox="0 0 ${w} 80" width="${w}" height="80"><rect x="2" y="38" width="${w-4}" height="38" rx="4" fill="#ffd23f" stroke="#2b1030" stroke-width="2"/>${t}${pencil(10,10,n*u,'#33a1fd')}<line x1="10" y1="6" x2="10" y2="40" stroke="#d81b60" stroke-dasharray="3 3" stroke-width="2"/></svg>`;
+}
+function twoPencils(a,b){
+  const u=26;return `<svg viewBox="0 0 300 80" width="300" height="80">${pencil(10,12,a*u,'#e0483e')}${pencil(10,50,b*u,'#33a1fd')}</svg>`;
+}
+const vert=(a,op,b)=>`<div class="vert" aria-label="${a} ${op} ${b}"><div><i></i><b>${a}</b></div><div><i>${op}</i><b>${b}</b></div><div class="ln"><i></i><b>?</b></div></div>`;
+const story=t=>`<p class="story">${t}</p>`;
+const chips=a=>`<div class="chips">${a.map(w=>`<span>${w}</span>`).join('')}</div>`;
+const emo=t=>`<div class="emo" aria-hidden="true">${t}</div>`;
+function face(part){
+  const hl={'眼睛':'<ellipse cx="80" cy="74" rx="36" ry="15"/>','耳朵':'<circle cx="26" cy="82" r="20"/><circle cx="134" cy="82" r="20"/>','鼻子':'<circle cx="80" cy="94" r="13"/>','嘴巴':'<ellipse cx="80" cy="116" rx="22" ry="12"/>'}[part];
+  return `<svg viewBox="0 0 160 160" width="200" height="200"><circle cx="26" cy="82" r="13" fill="#f6c9a8" stroke="#2b1030" stroke-width="2.5"/><circle cx="134" cy="82" r="13" fill="#f6c9a8" stroke="#2b1030" stroke-width="2.5"/><circle cx="80" cy="84" r="54" fill="#f6c9a8" stroke="#2b1030" stroke-width="2.5"/><path d="M28 70 Q34 22 80 24 Q126 22 132 70 Q112 44 80 46 Q48 44 28 70Z" fill="#3a2416"/><ellipse cx="62" cy="74" rx="6" ry="8" fill="#2b1030"/><ellipse cx="98" cy="74" rx="6" ry="8" fill="#2b1030"/><path d="M80 84 L74 98 L84 98" fill="none" stroke="#2b1030" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 113 Q80 124 94 113" fill="none" stroke="#2b1030" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="98" r="7" fill="#ff8fb1" opacity=".6"/><circle cx="108" cy="98" r="7" fill="#ff8fb1" opacity=".6"/><g fill="none" stroke="#d81b60" stroke-width="4">${hl}</g></svg>`;
+}
+function grid(r,c){
+  const s=46;let g='';
+  for(let y=0;y<4;y++)for(let x=0;x<4;x++)g+=`<rect x="${4+x*s}" y="${4+y*s}" width="${s}" height="${s}" fill="${(x+y)%2?'#fde3ec':'#fff'}" stroke="#2b1030" stroke-width="1.5"/>`;
+  const bx=4+r[0]*s,by=4+r[1]*s,cx=4+c[0]*s+s/2,cy=4+c[1]*s+s/2;
+  const bot=`<rect x="${bx+9}" y="${by+10}" width="28" height="28" rx="7" fill="#33a1fd" stroke="#2b1030" stroke-width="2"/><line x1="${bx+23}" y1="${by+10}" x2="${bx+23}" y2="${by+4}" stroke="#2b1030" stroke-width="2"/><circle cx="${bx+23}" cy="${by+4}" r="3" fill="#d81b60"/><circle cx="${bx+17}" cy="${by+21}" r="3.5" fill="#fff"/><circle cx="${bx+29}" cy="${by+21}" r="3.5" fill="#fff"/><rect x="${bx+16}" y="${by+29}" width="14" height="3" rx="1.5" fill="#2b1030"/>`;
+  const cd=`<polygon points="${cx-18},${cy-8} ${cx-10},${cy} ${cx-18},${cy+8}" fill="#e8336d" stroke="#2b1030" stroke-width="1.5"/><polygon points="${cx+18},${cy-8} ${cx+10},${cy} ${cx+18},${cy+8}" fill="#e8336d" stroke="#2b1030" stroke-width="1.5"/><ellipse cx="${cx}" cy="${cy}" rx="11" ry="9" fill="#e8336d" stroke="#2b1030" stroke-width="1.5"/><ellipse cx="${cx-3}" cy="${cy-3}" rx="4" ry="2.5" fill="#fff" opacity=".7"/>`;
+  return `<svg viewBox="0 0 192 192" width="230" height="230">${g}${cd}${bot}</svg>`;
+}
+function candy(col,x=29,y=20,rot=0,sc=1){
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><polygon points="-27,-10 -14,0 -27,10" fill="${col}" stroke="#2b1030" stroke-width="2" stroke-linejoin="round"/><polygon points="27,-10 14,0 27,10" fill="${col}" stroke="#2b1030" stroke-width="2" stroke-linejoin="round"/><ellipse rx="16" ry="12" fill="${col}" stroke="#2b1030" stroke-width="2"/><path d="M-8 -9 Q0 0 -8 9 M2 -11 Q10 0 2 11" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/></g>`;
+}
+const candyIcon=col=>`<svg viewBox="0 0 58 40" aria-hidden="true">${candy(col)}</svg>`;
+function jar(n,cap){
+  const per=5,rows=Math.ceil(cap/per);let c='';
+  for(let i=0;i<Math.min(n,cap);i++){const r=Math.floor(i/per),k=i%per;const x=44+k*28+(r%2?10:0),y=244-r*24;c+=candy(CANDY[i%CANDY.length],x,y,((i*37)%50)-25,.62)}
+  return `<svg viewBox="0 0 220 280" role="img" aria-label="โหลขนม มี ${n} เม็ด"><ellipse cx="110" cy="270" rx="90" ry="8" fill="#000" opacity=".15"/><rect x="58" y="14" width="104" height="30" rx="8" fill="#ffd23f" stroke="#2b1030" stroke-width="3"/><path d="M70 44 h80 v14 q50 8 50 52 v120 q0 40 -40 40 h-100 q-40 0 -40 -40 v-120 q0 -44 50 -52z" fill="#e9f6ff" fill-opacity=".55" stroke="#2b1030" stroke-width="3"/>${c}<path d="M40 120 q0 -30 22 -40" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".8"/><path d="M38 140 v60" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/></svg>`;
+}
+
+/* ---------- ภาษาไทย ---------- */
+const MAAT=['แม่กก','แม่กด','แม่กบ','แม่กน','แม่กม','แม่เกย','แม่เกอว','แม่กง'];
+const MW=[['นก',0],['ปาก',0],['ลูก',0],['เมฆ',0],['มด',1],['รถ',1],['พูด',1],['กบ',2],['ภาพ',2],['รูป',2],['ขน',3],['บ้าน',3],['คุณ',3],['ส้ม',4],['ชาม',4],['ยาย',5],['ควาย',5],['ข้าว',6],['แมว',6],['หิว',6],['ลิง',7],['ช้าง',7],['ผึ้ง',7]];
+const SPELL=[['โรงเรียน','โรงเรีน','โลงเรียน'],['หนังสือ','หนังสื','หนังซือ'],['กระเป๋า','กะเป๋า','กระเปา'],['สะอาด','สอาด','ซะอาด'],['ประตู','ปะตู','ประตุ'],['ใบไม้','ไบไม้','ใบใม้'],['ผีเสื้อ','ผีเซื้อ','ผีเสือ'],['หน้าต่าง','น่าต่าง','หน้าตาง'],['ไก่','ใก่','ไก'],['ตะกร้า','ตระกร้า','ตะกล้า'],['ดินสอ','ดินซอ','ดิสอ']];
+const KT=['ปลา','กลอง','ครู','ขวา','ปลูก','กราบ','พริก','แปรง','เกลือ','ใคร','กลับ','ปลอก'];
+const KF=['จริง','ทราย','สร้าง','ศรี','ทราบ','เศร้า','สระ'];
+const NAM=['หมู','หนู','หมา','หลับ','หวาน','หญิง','อย่า','อยู่','ตลาด','ถนน','สนุก','ฉลาด','หมอน','หมวก'];
+const PLAIN=['แม่','บ้าน','ตา','มือ','โต๊ะ','นม','วัว','เด็ก','ยิ้ม'];
+const SENT=[['แม่','กิน','ข้าว'],['น้อง','ดื่ม','นม'],['ครู','สอน','หนังสือ'],['แมว','จับ','หนู'],['พ่อ','ขับ','รถ'],['ฉัน','ไป','โรงเรียน'],['พี่','อ่าน','นิทาน']];
+const P1='กระต่ายกับเต่าวิ่งแข่งกัน กระต่ายวิ่งเร็วมากจึงประมาท แอบนอนหลับใต้ต้นไม้ เต่าค่อย ๆ เดินไปไม่หยุดพัก จนถึงเส้นชัยก่อน';
+const P2='มานีมีแมวชื่อเจ้าโต เจ้าโตมีขนสีขาว ชอบกินปลาทู ทุกเช้ามานีจะให้อาหารเจ้าโตก่อนไปโรงเรียน';
+const P3='วันอาทิตย์ ปิติไปตลาดกับคุณยาย คุณยายซื้อผักและไข่ไก่ ปิติช่วยถือตะกร้า คุณยายชมว่าปิติเป็นเด็กดี';
+const rd=(p,q,o)=>({q,o,pic:story(p),say:p+' '+q});
+const thST=[
+ ['คำว่า “ขนม” เป็นคำแบบใด',['อักษรนำ','คำควบกล้ำแท้','คำควบกล้ำไม่แท้'],'อ่านว่า ขะ-หนม คือ ข นำ น'],
+ ['คำว่า “ทราย” อ่านว่าอย่างไร',['ซาย','ทะ-ราย','ทราย (ออกเสียง ท กับ ร)'],'ทร ออกเสียงเป็น ซ จึงเป็นคำควบกล้ำไม่แท้'],
+ ['คำว่า “จริง” เป็นคำแบบใด',['คำควบกล้ำไม่แท้','คำควบกล้ำแท้','อักษรนำ'],'อ่านว่า จิง ไม่ออกเสียง ร'],
+ ['คำว่า “ปลา” เป็นคำแบบใด',['คำควบกล้ำแท้','คำควบกล้ำไม่แท้','อักษรนำ'],'ออกเสียง ป กับ ล พร้อมกัน'],
+ ['ตัวสะกดแม่กดมีตัวใดบ้าง',['ด ต จ ช ส','ก ข ค','บ ป พ ฟ']],
+ ['ตัวสะกดแม่กนมีตัวใดบ้าง',['น ญ ณ ร ล','ม','ง']],
+ ['ตัวสะกดแม่กบมีตัวใดบ้าง',['บ ป พ ฟ ภ','ก ข ค ฆ','ด ต ท ส']],
+ ['ตัวสะกดแม่กกมีตัวใดบ้าง',['ก ข ค ฆ','บ ป พ ฟ','น ญ ณ ร ล']],
+];
+const thGEN=[
+ ()=>{const [w,i]=pick(MW);return mk(`คำว่า “${w}” มีตัวสะกดแม่อะไร`,[MAAT[i],...shuf(MAAT.filter((_,k)=>k!==i)).slice(0,2)])},
+ ()=>{const s=pick(SPELL);return mk('คำใดเขียนถูกต้อง',s)},
+ ()=>mk('คำใดเป็นคำควบกล้ำแท้',[pick(KT),pick(KF),pick(PLAIN)],{e:'ควบกล้ำแท้ ออกเสียงพยัญชนะ 2 ตัวพร้อมกัน เช่น ปลา ครู ขวา'}),
+ ()=>mk('คำใดเป็นคำควบกล้ำไม่แท้',[pick(KF),pick(KT),pick(PLAIN)],{e:'ควบกล้ำไม่แท้ ไม่ออกเสียง ร หรือ ทร ออกเสียงเป็น ซ เช่น จริง ทราย'}),
+ ()=>mk('คำใดเป็นอักษรนำ',[pick(NAM),pick(PLAIN),pick(KT)],{e:'อักษรนำ เช่น หมู หนู อย่า ตลาด ขนม'}),
+ ()=>{const s=pick(SENT),[a,b,c]=s;return mk('เรียงคำให้เป็นประโยคที่ถูกต้อง',[a+b+c,c+b+a,b+a+c],{pic:chips(shuf(s))})},
+ ...[['ใครชนะการแข่งขัน',['เต่า','กระต่าย','ไม่มีใครชนะ']],['ทำไมกระต่ายจึงแพ้',['เพราะประมาท แอบนอนหลับ','เพราะวิ่งช้า','เพราะขาเจ็บ']],['นิทานเรื่องนี้สอนว่าอย่างไร',['อย่าประมาท','ควรนอนเยอะ ๆ','ต้องวิ่งให้เร็ว']]].map(([q,o])=>()=>mk(q,o,rd(P1,q,o))),
+ ...[['แมวของมานีชื่ออะไร',['เจ้าโต','มานี','ปลาทู']],['เจ้าโตมีขนสีอะไร',['สีขาว','สีดำ','สีส้ม']],['มานีให้อาหารเจ้าโตตอนไหน',['ตอนเช้า','ตอนเย็น','ตอนกลางคืน']]].map(([q,o])=>()=>mk(q,o,rd(P2,q,o))),
+ ...[['ปิติไปตลาดกับใคร',['คุณยาย','คุณแม่','คุณครู']],['ปิติช่วยคุณยายทำอะไร',['ถือตะกร้า','ซื้อผัก','ทำอาหาร']],['คุณยายชมปิติว่าอย่างไร',['เป็นเด็กดี','วิ่งเร็ว','เรียนเก่ง']]].map(([q,o])=>()=>mk(q,o,rd(P3,q,o))),
+];
+
+/* ---------- คณิตศาสตร์ ---------- */
+const TH=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+const thNum=n=>{if(n===100)return'หนึ่งร้อย';const t=Math.floor(n/10),o=n%10;return(t===2?'ยี่สิบ':TH[t]+'สิบ')+(o?(o===1?'เอ็ด':TH[o]):'')};
+const near=(n,lo=0,hi=100)=>shuf([n+10,n-10,n+1,n-1].filter(x=>x>=lo&&x<=hi&&x!==n)).slice(0,2);
+function addPair(){const t1=1+R(8),t2=1+R(9-t1),o1=R(10),o2=R(10-o1);return[t1*10+o1,t2*10+o2]}
+function subPair(){const t1=2+R(8),t2=1+R(t1-1),o1=R(10),o2=R(o1+1);return[t1*10+o1,t2*10+o2]}
+const WP=[['แม่มีไข่ {a} ฟอง ซื้อมาอีก {b} ฟอง แม่มีไข่ทั้งหมดกี่ฟอง','+','ฟอง'],['ต้นมีลูกแก้ว {a} ลูก ให้เพื่อนไป {b} ลูก ต้นเหลือลูกแก้วกี่ลูก','-','ลูก'],['ในสวนมีดอกไม้สีแดง {a} ดอก สีเหลือง {b} ดอก มีดอกไม้ทั้งหมดกี่ดอก','+','ดอก'],['ในโหลมีขนม {a} เม็ด กินไป {b} เม็ด เหลือขนมกี่เม็ด','-','เม็ด'],['ห้องเรียนมีนักเรียนชาย {a} คน นักเรียนหญิง {b} คน มีนักเรียนทั้งหมดกี่คน','+','คน'],['แม่ค้ามีส้ม {a} ผล ขายไป {b} ผล เหลือส้มกี่ผล','-','ผล']];
+const mathST=[
+ ['ไม้บรรทัดใช้วัดอะไร',['ความยาว','น้ำหนัก','เวลา']],
+ ['รูปใดมี 3 มุม',['สามเหลี่ยม','สี่เหลี่ยม','วงกลม']],
+ ['รูปใดไม่มีมุมเลย',['วงกลม','สามเหลี่ยม','สี่เหลี่ยมผืนผ้า']],
+ ['สี่เหลี่ยมจัตุรัสมีด้านยาวเท่ากันกี่ด้าน',['4 ด้าน','2 ด้าน','3 ด้าน']],
+ ['10 สิบ เท่ากับเท่าไร',['100','10','1,000']],
+ ['หน่วยใดใช้วัดความยาวของดินสอ',['เซนติเมตร','กิโลกรัม','ลิตร']],
+];
+const mathGEN=[
+ ()=>{const[a,b]=addPair(),s=a+b;return mk(`${a} + ${b} = ?`,[String(s),...near(s,0,99).map(String)],{pic:vert(a,'+',b),say:`${a} บวก ${b} เท่ากับเท่าไร`})},
+ ()=>{const[a,b]=subPair(),s=a-b;return mk(`${a} − ${b} = ?`,[String(s),...near(s,0,99).map(String)],{pic:vert(a,'−',b),say:`${a} ลบ ${b} เท่ากับเท่าไร`})},
+ ()=>{const[t,op,u]=pick(WP),[a,b]=op==='+'?addPair():subPair(),s=op==='+'?a+b:a-b;return mk(t.replace('{a}',a).replace('{b}',b),[s+' '+u,...near(s,0,99).map(x=>x+' '+u)],{e:`${a} ${op==='+'?'+':'−'} ${b} = ${s}`})},
+ ()=>{const n=21+R(79),r=(n%10)*10+Math.floor(n/10);return mk(`“${thNum(n)}” เขียนเป็นตัวเลขคือข้อใด`,[String(n),String(r!==n&&n%10&&r<=100?r:n+10),String(n>30?n-10:n+20)])},
+ ()=>{const n=22+R(77),b=R(2);return mk(`จำนวนที่อยู่${b?'ถัดจาก':'ก่อน'} ${n} คือข้อใด`,[String(b?n+1:n-1),String(b?n-1:n+1),String(n+10)])},
+ ()=>{let n;do{n=21+R(79)}while(n%10===Math.floor(n/10)||n%10===0);const t=Math.floor(n/10),o=n%10;return mk(`${n} มีกี่สิบ กี่หน่วย`,[`${t} สิบ ${o} หน่วย`,`${o} สิบ ${t} หน่วย`,`${t} สิบ ${o+1} หน่วย`])},
+ ()=>{const a=shuf(uniq([21+R(79),21+R(79),21+R(79),21+R(79)])).slice(0,3);if(a.length<3)a.push(100);const b=R(2);const s=[...a].sort((x,y)=>b?y-x:x-y);return mk(`จำนวนใด${b?'มาก':'น้อย'}ที่สุด`,s.map(String))},
+ ()=>{const ks=Object.keys(SH),k=pick(ks);return mk('รูปนี้คือรูปอะไร',[k,...shuf(ks.filter(x=>x!==k)).slice(0,2)],{pic:shape(k)})},
+ ()=>{const n=3+R(9);return mk('ดินสอแท่งนี้ยาวกี่เซนติเมตร',[n+' เซนติเมตร',(n+1)+' เซนติเมตร',(n-1)+' เซนติเมตร'],{pic:ruler(n),e:'เริ่มนับจากเลข 0 ที่ปลายดินสอ'})},
+];
+
+/* ---------- Mathematics ---------- */
+const tStr=(h,m)=>m?`half past ${h}`:`${h} o'clock`;
+const mathsST=[
+ ['Which holds more water?',['a bucket','a cup','a spoon']],
+ ['Which holds the least water?',['a spoon','a bottle','a bathtub']],
+ ['We measure length with a ___.',['ruler','cup','clock']],
+ ['We measure capacity with a ___.',['measuring jug','ruler','clock']],
+ ['We tell the time with a ___.',['clock','ruler','jug']],
+ ['How many minutes are in one hour?',['60','30','100']],
+ ['The short hand on a clock shows the ___.',['hour','minute','day']],
+ ['Which is longer?',['1 metre','1 centimetre','they are the same']],
+ ['Which coin is worth the most?',['10 baht','5 baht','1 baht']],
+];
+const mathsGEN=[
+ ()=>{const h=1+R(12),m=R(2)*30;return mk('What time is it?',[tStr(h,m),tStr(h,30-m),tStr(h%12+1,m)],{pic:clock(h,m)})},
+ ()=>{const h=1+R(12),m=R(2)*30;return mk('What time is it?',[tStr(h,m),tStr(h,30-m),tStr(h%12+1,m)],{pic:clock(h,m)})},
+ ()=>{const pool=[1,2,5,10,20,50];let it=[],s=0;const n=2+R(3);for(let i=0;i<n;i++){const v=pick(pool);if(s+v<=100){it.push(v);s+=v}}if(it.length<2){it=[10,5];s=15}it.sort((a,b)=>b-a);return mk('How much money is there?',[s+' baht',...near(s,1,100).map(x=>x+' baht')],{pic:it.map(money).join(''),e:it.join(' + ')+' = '+s})},
+ ()=>{const pool=[1,2,5,10,20,50];let it=[],s=0;const n=2+R(3);for(let i=0;i<n;i++){const v=pick(pool);if(s+v<=100){it.push(v);s+=v}}if(it.length<2){it=[20,2];s=22}it.sort((a,b)=>b-a);return mk('How much money is there?',[s+' baht',...near(s,1,100).map(x=>x+' baht')],{pic:it.map(money).join(''),e:it.join(' + ')+' = '+s})},
+ ()=>{let a=4+R(7),b;do{b=4+R(7)}while(b===a);const L=R(2);const red=L?a>b:a<b;return mk(`Which pencil is ${L?'longer':'shorter'}?`,red?['the red pencil','the blue pencil']:['the blue pencil','the red pencil'],{pic:twoPencils(a,b)})},
+];
+
+/* ---------- วิทยาศาสตร์ ---------- */
+const sciST=[
+ ['เสียงเกิดจากอะไร',['การสั่นของวัตถุ','แสงแดด','ลมหายใจอย่างเดียว'],'เมื่อวัตถุสั่น จะเกิดเสียง เช่น ดีดยาง ตีกลอง'],
+ ['เราได้ยินเสียงด้วยอวัยวะใด',['หู','ตา','จมูก']],
+ ['ถ้าตีกลองแรง ๆ เสียงจะเป็นอย่างไร',['ดังขึ้น','เบาลง','ไม่มีเสียง']],
+ ['ถ้าตีกลองเบา ๆ เสียงจะเป็นอย่างไร',['เบาลง','ดังขึ้น','เหมือนเสียงฟ้าร้อง']],
+ ['เสียงใดดังที่สุด',['เสียงฟ้าร้อง','เสียงกระซิบ','เสียงใบไม้ไหว']],
+ ['เสียงใดเบาที่สุด',['เสียงกระซิบ','เสียงแตรรถ','เสียงเครื่องบิน']],
+ ['ในห้องสมุดควรพูดเสียงแบบใด',['เบา ๆ','ดัง ๆ','ตะโกน']],
+ ['ถ้าได้ยินเสียงดังมาก ควรทำอย่างไร',['ปิดหูและอยู่ห่าง ๆ','เข้าไปใกล้ ๆ','ตะโกนแข่ง']],
+ ['ฟังเสียงดังมาก ๆ นาน ๆ จะเกิดอะไรขึ้น',['หูอาจเจ็บหรือได้ยินไม่ชัด','ตามองเห็นชัดขึ้น','ไม่มีอะไรเกิดขึ้น']],
+ ['ถ้าอยากเดินให้เงียบ ควรทำอย่างไร',['เดินเขย่งเบา ๆ','กระทืบเท้า','วิ่งเร็ว ๆ']],
+ ['ดีดหนังยาง แล้วหนังยางเป็นอย่างไร',['สั่นและเกิดเสียง','ละลาย','เปลี่ยนสี']],
+ ['สิ่งใดทำจากไม้',['โต๊ะไม้','ช้อนเหล็ก','ขวดพลาสติก']],
+ ['วัสดุใดยืดได้',['หนังยาง','ก้อนหิน','แก้ว']],
+ ['วัสดุใดมองทะลุได้',['กระจกใส','ไม้','กระดาษแข็ง']],
+ ['เคาะสิ่งใดแล้วเสียงดังที่สุด',['หม้อโลหะ','หมอน','ผ้าห่ม']],
+ ['ช้อนส่วนใหญ่ทำจากวัสดุใด',['โลหะ','ผ้า','กระดาษ']],
+];
+const scienceST=[
+ ['Which sound is loud?',['a drum','a whisper','a feather falling']],
+ ['Which sound is quiet?',['a whisper','a fire engine','thunder']],
+ ['Sounds are made when things ___.',['vibrate','sleep','melt'],'vibrate = สั่น'],
+ ['We hear sounds with our ___.',['ears','eyes','nose']],
+ ['Hit a drum hard. The sound is ___.',['louder','quieter','gone']],
+ ['Hit a drum gently. The sound is ___.',['quieter','louder','the same as thunder']],
+ ['Which animal is the quietest?',['a mouse','a lion roaring','a barking dog']],
+ ['How can you move quietly?',['tiptoe','stamp your feet','jump and shout']],
+ ['Pluck a rubber band. It ___.',['vibrates and makes a sound','turns red','gets bigger']],
+ ['Which can you blow to make a sound?',['a whistle','a book','a spoon']],
+ ['In the library we should be ___.',['quiet','loud','noisy']],
+ ['Which shoes help you walk quietly?',['soft slippers','tap shoes','wooden clogs']],
+];
+
+/* ---------- English ---------- */
+const AN=[['apple','🍎',1],['egg','🥚',1],['orange','🍊',1],['umbrella','☂️',1],['elephant','🐘',1],['ant','🐜',1],['owl','🦉',1],['cat','🐱',0],['dog','🐶',0],['ball','⚽',0],['book','📖',0],['banana','🍌',0],['fish','🐟',0]];
+const PL=[['cat','cats','cates','🐱'],['dog','dogs','doges','🐶'],['box','boxes','boxs','📦'],['bus','buses','buss','🚌'],['apple','apples','applees','🍎'],['fox','foxes','foxs','🦊'],['pen','pens','penes','🖊️'],['bird','birds','birdes','🐦'],['watch','watches','watchs','⌚']];
+const engST=[
+ ['I ___ a student.',['am','is','are']],['She ___ happy.',['is','am','are']],['They ___ my friends.',['are','is','am']],['He ___ tall.',['is','are','am']],['We ___ in Grade 1.',['are','is','am']],['It ___ a cat.',['is','are','am']],['You ___ my best friend.',['are','is','am']],['My mum ___ a teacher.',['is','are','am']],
+ ['Tom is a boy. ___ is seven.',['He','She','It']],['Mali is a girl. ___ likes cats.',['She','He','It']],['The cat is black. ___ is cute.',['It','He','They']],['Ben and Ann are friends. ___ play together.',['They','He','She']],
+ ['I have a bag. It is ___ bag.',['my','her','his']],['She has a doll. It is ___ doll.',['her','his','my']],['He has a ball. It is ___ ball.',['his','her','our']],['We have a dog. It is ___ dog.',['our','their','my']],['They have a car. It is ___ car.',['their','our','his']],['You have a pen. It is ___ pen.',['your','my','her']],
+ ['There ___ a cat on the bed.',['is','are','am'],'1 ตัว ใช้ There is'],['There ___ three apples.',['are','is','am'],'มากกว่า 1 ใช้ There are'],['There ___ two birds in the tree.',['are','is','am']],['There ___ one pencil.',['is','are','am']],
+ ['___ is your name? My name is Ploy.',['What','Where','Who']],['___ old are you? I am seven.',['How','What','Who']],['___ is my bag? It is on the table.',['Where','What','How']],['___ is she? She is my mum.',['Who','Where','What']],['___ colour is it? It is red.',['What','Who','Where']],
+ ['___ you like apples? Yes, I do.',['Do','Does','Is']],['___ she like milk? Yes, she does.',['Does','Do','Are']],['Does he play football? Yes, he ___.',['does','do','is']],["Do they swim? No, they ___.",["don't","doesn't","isn't"]],
+ ['She is ___ a book.',['reading','read','reads']],['They ___ playing football.',['are','is','am']],['The dog is ___.',['running','run','runs']],['I am ___ an apple.',['eating','eat','eats']],['He ___ swimming now.',['is','are','am']],['What are you doing? I am ___.',['drawing','draw','draws']],
+ ['Which word is a noun?',['cat','run','jump'],'noun = คำนาม (คน สัตว์ สิ่งของ)'],['Which word is a noun?',['table','eat','sing']],['Which word is a verb?',['swim','book','chair'],'verb = คำกริยา (การกระทำ)'],['Which word is a verb?',['jump','apple','pencil']],
+];
+const engGEN=[
+ ()=>{const[w,p,an]=pick(AN);return mk(`___ ${w}`,an?['an','a']:['a','an'],{pic:emo(p),say:w,e:'an ใช้กับคำที่ขึ้นต้นด้วยเสียงสระ a e i o u'})},
+ ()=>{const[w,p,an]=pick(AN);return mk(`___ ${w}`,an?['an','a']:['a','an'],{pic:emo(p),say:w,e:'an ใช้กับคำที่ขึ้นต้นด้วยเสียงสระ a e i o u'})},
+ ()=>{const[s,p,x,e]=pick(PL);return mk(`one ${s}, two ___`,[p,s,x],{pic:emo(e+' '+e),say:`one ${s}, two`})},
+ ()=>{const[s,p,x,e]=pick(PL);return mk(`one ${s}, two ___`,[p,s,x],{pic:emo(e+' '+e),say:`one ${s}, two`})},
+];
+
+/* ---------- สังคม ---------- */
+const socST=[
+ ['ธงชาติไทยมีกี่สี',['3 สี','2 สี','5 สี']],
+ ['ธงชาติไทยมีสีอะไรบ้าง',['แดง ขาว น้ำเงิน','แดง เหลือง เขียว','ขาว ดำ ฟ้า']],
+ ['สีแดงในธงชาติไทยหมายถึงอะไร',['ชาติ','ศาสนา','พระมหากษัตริย์']],
+ ['สีขาวในธงชาติไทยหมายถึงอะไร',['ศาสนา','ชาติ','พระมหากษัตริย์']],
+ ['สีน้ำเงินในธงชาติไทยหมายถึงอะไร',['พระมหากษัตริย์','ชาติ','ศาสนา']],
+ ['สัตว์ประจำชาติไทยคืออะไร',['ช้างไทย','เสือ','ไก่']],
+ ['ดอกไม้ประจำชาติไทยคืออะไร',['ดอกราชพฤกษ์ (ดอกคูน)','ดอกกุหลาบ','ดอกบัว']],
+ ['สถาปัตยกรรมประจำชาติไทยคืออะไร',['ศาลาไทย','ตึกสูง','บ้านไม้ฝรั่ง']],
+ ['เพลงชาติไทยเปิดเวลาใด',['8 โมงเช้า และ 6 โมงเย็น','เที่ยงวัน','ก่อนนอน']],
+ ['เมื่อได้ยินเพลงชาติ ควรทำอย่างไร',['ยืนตรง','วิ่งเล่น','นั่งคุยกัน']],
+ ['คนไทยทักทายกันด้วยการทำอะไร',['ไหว้','จับมือ','โค้งตัว']],
+ ['ภาษาประจำชาติไทยคือภาษาอะไร',['ภาษาไทย','ภาษาอังกฤษ','ภาษาจีน']],
+ ['ชุดใดเป็นชุดประจำชาติไทย',['ชุดไทย','ชุดกิโมโน','ชุดสูท']],
+ ['กีฬาใดเป็นเอกลักษณ์ของไทย',['มวยไทย','ฟุตบอล','บาสเกตบอล']],
+ ['ประเพณีใดมีการลอยกระทงในแม่น้ำ',['ลอยกระทง','สงกรานต์','ตรุษจีน']],
+ ['ประเพณีสงกรานต์ตรงกับเดือนอะไร',['เมษายน','ธันวาคม','มกราคม']],
+ ['คนไทยส่วนใหญ่นับถือศาสนาอะไร',['ศาสนาพุทธ','ศาสนาคริสต์','ศาสนาอิสลาม']],
+ ['ผู้ก่อตั้งศาสนาพุทธคือใคร',['พระพุทธเจ้า','พระราหุล','พระสงฆ์ทั่วไป']],
+ ['พระราหุลเป็นโอรสของใคร',['พระพุทธเจ้า (เจ้าชายสิทธัตถะ)','พระเจ้าแผ่นดินไทย','ชาวบ้าน']],
+ ['พระราหุลเป็นแบบอย่างที่ดีเรื่องใด',['ใฝ่เรียน ตั้งใจเรียนรู้','ชอบเล่นเกม','ชอบนอน']],
+ ['ข้อใดเป็นการทำบุญ',['ใส่บาตร','แกล้งเพื่อน','พูดโกหก']],
+ ['เมื่อพบพระสงฆ์ ควรทำอย่างไร',['ไหว้ด้วยความเคารพ','วิ่งหนี','ทำเฉย ๆ']],
+ ['เมื่อไปวัด ควรแต่งกายอย่างไร',['สุภาพเรียบร้อย','ชุดว่ายน้ำ','ชุดนอน']],
+ ['การนั่งสมาธิช่วยให้เราเป็นอย่างไร',['จิตใจสงบ มีสมาธิ','หิวมากขึ้น','ง่วงนอน']],
+ ['การนั่งสมาธิ ควรนั่งอย่างไร',['นั่งขัดสมาธิ หลังตรง หลับตา','นอนกลิ้ง','ยืนกระโดด']],
+ ['ข้อใดเป็นการใช้ปัญญา',['คิดก่อนทำ','ทำตามใจโดยไม่คิด','ลอกการบ้านเพื่อน']],
+];
+
+/* ---------- ภาษาจีน ---------- */
+const CN=['','一','两','三','四','五','六','七','八','九','十','十一','十二'];
+const PY=['','yī','liǎng','sān','sì','wǔ','liù','qī','bā','jiǔ','shí','shíyī',"shí'èr"];
+const cnT=h=>`${CN[h]}点 (${PY[h]} diǎn)`;
+const BODY=[['眼睛','yǎnjing','ตา'],['耳朵','ěrduo','หู'],['鼻子','bízi','จมูก'],['嘴巴','zuǐba','ปาก']];
+const cnST=[
+ ['“现在几点？” แปลว่าอะไร',['ตอนนี้กี่โมง','ฉันมีดวงตา','สวัสดี'],null,null,{say:'现在几点',lang:'zh-CN'}],
+ ['“我有眼睛。” แปลว่าอะไร',['ฉันมีดวงตา','ตอนนี้กี่โมง','ฉันมีหู'],null,null,{say:'我有眼睛',lang:'zh-CN'}],
+ ['“我有” แปลว่าอะไร',['ฉันมี','ฉันไป','ฉันกิน'],null,null,{say:'我有',lang:'zh-CN'}],
+ ['“几点” ถามเรื่องอะไร',['เวลา (กี่โมง)','อวัยวะ','สี'],null,null,{say:'几点',lang:'zh-CN'}],
+ ['บ่าย 2 โมง พูดเลข 2 ว่าอะไร',['两 liǎng','二 èr','三 sān'],'บอกเวลาใช้ 两点 ไม่ใช้ 二点'],
+];
+const cnGEN=[
+ ()=>{const h=1+R(12);let o=shuf([1,2,3,4,5,6,7,8,9,10,11,12].filter(x=>x!==h)).slice(0,2);return mk('现在几点？ ตอนนี้กี่โมง',[cnT(h),...o.map(cnT)],{pic:clock(h,0),say:'现在几点',lang:'zh-CN'})},
+ ()=>{const h=1+R(12);let o=shuf([1,2,3,4,5,6,7,8,9,10,11,12].filter(x=>x!==h)).slice(0,2);return mk('现在几点？ ตอนนี้กี่โมง',[cnT(h),...o.map(cnT)],{pic:clock(h,0),say:'现在几点',lang:'zh-CN'})},
+ ()=>{const p=pick(BODY),o=shuf(BODY.filter(x=>x!==p)).slice(0,2);const f=b=>`${b[0]} ${b[1]}`;return mk('ส่วนที่วงไว้ ภาษาจีนเรียกว่าอะไร',[f(p),...o.map(f)],{pic:face(p[0]),say:p[0],lang:'zh-CN'})},
+ ()=>{const p=pick(BODY),o=shuf(BODY.filter(x=>x!==p)).slice(0,2);return mk(`“${p[0]}” (${p[1]}) แปลว่าอะไร`,[p[2],...o.map(b=>b[2])],{say:p[0],lang:'zh-CN'})},
+];
+
+/* ---------- Coding ---------- */
+const arrows=(dx,dy)=>[...Array(Math.abs(dx)).fill(dx>0?'→':'←'),...Array(Math.abs(dy)).fill(dy>0?'↓':'↑')].join(' ');
+const codeST=[
+ ['Debug (ดีบัก) คือการทำอะไร',['หาและแก้จุดที่ผิดในคำสั่ง','เขียนคำสั่งใหม่ทั้งหมด','ปิดคอมพิวเตอร์']],
+ ['อัลกอริทึม คืออะไร',['ขั้นตอนการทำงานที่เรียงลำดับ','รูปภาพสวย ๆ','ชื่อเกม']],
+ ['แปรงฟัน: ขั้นตอนแรกคืออะไร',['บีบยาสีฟันใส่แปรง','บ้วนปาก','เก็บแปรงสีฟัน']],
+ ['ใส่รองเท้า: ทำอะไรก่อน',['ใส่ถุงเท้า','ผูกเชือกรองเท้า','ออกไปเดิน']],
+ ['ปลูกต้นไม้: ทำอะไรก่อน',['ขุดหลุม','รดน้ำต้นไม้ที่โตแล้ว','เก็บผลไม้']],
+ ['code.org เขียนโปรแกรมด้วยวิธีใด',['ต่อบล็อกคำสั่ง','เขียนด้วยปากกา','ระบายสีน้ำ']],
+ ['โปรแกรมวาดภาพ: เครื่องมือใดใช้เทสีให้เต็มพื้นที่',['ถังสี (Fill)','ยางลบ (Eraser)','ดินสอ (Pencil)']],
+ ['โปรแกรมวาดภาพ: เครื่องมือใดใช้ลบ',['ยางลบ (Eraser)','ถังสี (Fill)','แปรง (Brush)']],
+ ['อยากวาดเส้นตรง ควรใช้เครื่องมือใด',['เส้นตรง (Line)','ถังสี (Fill)','ยางลบ (Eraser)']],
+ ['อยากวาดวงกลม ควรใช้เครื่องมือใด',['รูปวงรี (Oval)','ยางลบ (Eraser)','เส้นตรง (Line)']],
+];
+const codeGEN=[0,1,2].map(()=>()=>{let r,c,dx,dy;do{r=[R(4),R(4)];c=[R(4),R(4)];dx=c[0]-r[0];dy=c[1]-r[1]}while(!dx||!dy||Math.abs(dx)+Math.abs(dy)>5);
+  const opts=[arrows(dx,dy),arrows(-dx,dy),arrows(dx+(dx>0?-1:1)||dx,dy),arrows(dx,-dy)];
+  return mk('หุ่นยนต์ต้องเดินตามคำสั่งใดจึงจะถึงขนม',uniq(opts).slice(0,3).map(x=>`<span class="arw">${x}</span>`),{pic:grid(r,c),e:'นับช่องแนวนอนก่อน แล้วค่อยนับช่องแนวตั้ง'})});
+
+/* ---------- Wellbeing ---------- */
+const wellST=[
+ ['What is a family?',['People who are related to each other','People who are nice to you','People in the shop'],'ครอบครัว คือ คนที่เป็นญาติกัน และคนที่อยู่บ้านเดียวกับเรา'],
+ ['What is a family?',['People you live with','People on the bus','People who ignore you'],'ครอบครัว คือ คนที่เป็นญาติกัน และคนที่อยู่บ้านเดียวกับเรา'],
+ ['What do families do?',['Look after each other','Get each other presents','Fight all day'],'ครอบครัวดูแลกันและกัน และรักกัน'],
+ ['What do families do?',['Love and care for one another','Get each other presents','Ignore each other'],'ครอบครัวดูแลกันและกัน และรักกัน'],
+ ['Why are families important?',['They help us feel safe','They give us money','They give us toys'],'ครอบครัวทำให้เรารู้สึกปลอดภัย และให้ความรัก'],
+ ['Why are families important?',['They give us love, which makes us happy','They give us money','They do our homework'],'ครอบครัวทำให้เรารู้สึกปลอดภัย และให้ความรัก'],
+ ['What is important when playing games?',['Sharing','Winning','Shouting'],'สิ่งสำคัญตอนเล่นเกม คือ แบ่งปัน และผลัดกันเล่น'],
+ ['What is important when playing games?',['Taking turns','Winning','Cheating'],'สิ่งสำคัญตอนเล่นเกม คือ แบ่งปัน และผลัดกันเล่น'],
+ ['What is a friend?',['Someone we know well','Someone who ignores us','Someone we never see'],'เพื่อน คือ คนที่เรารู้จักดี และชอบใช้เวลาด้วยกัน'],
+ ['What is a friend?',['Someone we enjoy spending time with','Someone who ignores us','Someone who is unkind'],'เพื่อน คือ คนที่เรารู้จักดี และชอบใช้เวลาด้วยกัน'],
+ ['What makes a good friend?',['Being kind','Being unfair','Being rude'],'เพื่อนที่ดี ใจดี และเป็นมิตร'],
+ ['What makes a good friend?',['Being friendly','Being unfair','Being mean'],'เพื่อนที่ดี ใจดี และเป็นมิตร'],
+ ['How can we make new friends?',['Ask people to play with us','Don’t share with them','Walk away'],'หาเพื่อนใหม่ได้โดย ชวนเล่นด้วยกัน และทำดีกับคนอื่น'],
+ ['How can we make new friends?',['Be nice to people','Don’t share with them','Laugh at them'],'หาเพื่อนใหม่ได้โดย ชวนเล่นด้วยกัน และทำดีกับคนอื่น'],
+ ['What can we do to play games well?',['Share and take turns','Cheat and play unfairly','Grab all the toys'],'เล่นเกมให้ดี: แบ่งปัน ผลัดกันเล่น ฟังและทำตามกติกา'],
+ ['What can we do to play games well?',['Listen and follow the rules','Cheat and play unfairly','Shout at friends'],'เล่นเกมให้ดี: แบ่งปัน ผลัดกันเล่น ฟังและทำตามกติกา'],
+ ['Why are games not fun to play sometimes?',['Games are not fun when we argue','Games are always fun','We are all happy'],'เกมไม่สนุกเมื่อ เราทะเลาะกัน หรือ ไม่เล่นตามกติกา'],
+ ['Why are games not fun to play sometimes?',['When we don’t play by the rules','Games are always fun','When we take turns'],'เกมไม่สนุกเมื่อ เราทะเลาะกัน หรือ ไม่เล่นตามกติกา'],
+ ['Which one is NOT a family?',['People in the shop','Mum and dad','My sister and me']],
+ ['Which one is NOT what a good friend does?',['Being unfair','Being kind','Being friendly']],
+ ['Which one is NOT a good way to play games?',['Cheat and play unfairly','Share and take turns','Listen and follow the rules']],
+ ['Which one does NOT help make new friends?',['Don’t share with them','Ask people to play with us','Be nice to people']],
+ ['Which word is a nice word to describe a friend?',['kind','rude','mean']],
+ ['Which word is a nice word to describe a friend?',['caring','lazy','unfair']],
+ ['Which word is a nice word to describe a friend?',['brave','bossy','mean']],
+ ['Which word is a nice word to describe a friend?',['honest','rude','unkind']],
+ ['Which word is a nice word to describe a friend?',['helpful','mean','lazy']],
+ ['Which word is a nice word to describe a friend?',['clever','unfair','rude']],
+ ['Which word is a nice word to describe a friend?',['funny','mean','bossy']],
+ ['My friend makes me laugh. My friend is ___.',['funny','brave','fair'],'funny = ตลก ทำให้หัวเราะ'],
+ ['My friend always tells the truth. My friend is ___.',['honest','funny','clever'],'honest = ซื่อสัตย์ พูดความจริง'],
+ ['My friend helps me. My friend is ___.',['helpful','funny','brave'],'helpful = ชอบช่วยเหลือ'],
+ ['My friend is not scared. My friend is ___.',['brave','kind','honest'],'brave = กล้าหาญ'],
+ ['My friend plays by the rules and gives everyone a turn. My friend is ___.',['fair','funny','brave'],'fair = ยุติธรรม'],
+ ['My friend knows a lot and is good at learning. My friend is ___.',['clever','funny','brave'],'clever = ฉลาด'],
+ ['My friend looks after me when I am sad. My friend is ___.',['caring','funny','clever'],'caring = เอาใจใส่ ห่วงใย'],
+ ['I like my sister because she is ___ and takes care of me.',['kind','unkind','rude']],
+ ['Turtle game: Roll 1 = draw the ___',['head','tail','shell'],'1 = head, 2 = smile, 3 = four flippers, 4 = tail, 5 = two eyes, 6 = shell'],
+ ['Turtle game: Roll 2 = draw the ___',['smile','head','tail'],'1 = head, 2 = smile, 3 = four flippers, 4 = tail, 5 = two eyes, 6 = shell'],
+ ['Turtle game: Roll 3 = draw the ___',['four flippers','two eyes','shell'],'1 = head, 2 = smile, 3 = four flippers, 4 = tail, 5 = two eyes, 6 = shell'],
+ ['Turtle game: Roll 4 = draw the ___',['tail','head','smile'],'1 = head, 2 = smile, 3 = four flippers, 4 = tail, 5 = two eyes, 6 = shell'],
+ ['Turtle game: Roll 5 = draw the ___',['two eyes','four flippers','tail'],'1 = head, 2 = smile, 3 = four flippers, 4 = tail, 5 = two eyes, 6 = shell'],
+ ['Turtle game: Roll 6 = draw the ___',['shell','head','smile'],'1 = head, 2 = smile, 3 = four flippers, 4 = tail, 5 = two eyes, 6 = shell'],
+ ['How many flippers does the turtle have?',['4','2','6']],
+ ['In the turtle game, how do we play?',['Take it in turns to roll the dice','Everyone rolls at the same time','Take the dice away from friends']],
+ ['In the turtle game, who wins?',['The first person to complete their turtle','The person who shouts','The person who cheats']],
+ ['Who is your mum’s mum?',['grandma','sister','aunt']],
+ ['Your dad’s dad is your ___.',['grandpa','brother','uncle']],
+ ['Your friend is sad. You should ___',['ask "Are you OK?"','walk away','laugh']],
+ ['You lose a game. You say ___',['"Well done!"','"I hate this!"','"You cheated!"']],
+ ['What can you play with your family?',['a board game','homework','a test']],
+ ['Before we play a game, we learn the ___.',['rules','colours','songs']],
+];
+
+const S=[
+ {id:'th',n:'ภาษาไทย',d:'สะกดคำ ควบกล้ำ อักษรนำ อ่านจับใจความ',lang:'th-TH',st:thST,gen:thGEN},
+ {id:'math',n:'คณิตศาสตร์',d:'บวกลบไม่เกิน 100 จำนวน รูปเรขาคณิต วัดความยาว',lang:'th-TH',st:mathST,gen:mathGEN},
+ {id:'sci',n:'วิทยาศาสตร์',d:'เสียงในชีวิตประจำวัน วัสดุรอบตัว',lang:'th-TH',st:sciST,gen:[]},
+ {id:'eng',n:'English',d:'ภาษาอังกฤษ + English grammar',lang:'en-US',st:engST,gen:engGEN},
+ {id:'soc',n:'สังคม · ประวัติศาสตร์',d:'สัญลักษณ์ชาติ เอกลักษณ์ไทย ศาสนาพุทธ',lang:'th-TH',st:socST,gen:[]},
+ {id:'maths',n:'Mathematics',d:'Time, money, length and capacity',lang:'en-US',st:mathsST,gen:mathsGEN},
+ {id:'cn',n:'ภาษาจีน',d:'บทที่ 5 现在几点 · บทที่ 6 我有眼睛',lang:'th-TH',st:cnST,gen:cnGEN},
+ {id:'code',n:'Coding · Computer',d:'เรียงลำดับคำสั่ง ดีบัก โปรแกรมวาดภาพ',lang:'th-TH',st:codeST,gen:codeGEN},
+ {id:'well',n:'Wellbeing',d:'Unit 3 My friends and family · good friends · turtle game',lang:'en-US',st:wellST,gen:[]},
+ {id:'science',n:'Science',d:'Loud and quiet sounds, making sounds',lang:'en-US',st:scienceST,gen:[]},
+ {id:'mix',n:'รวมทุกวิชา',d:'สุ่มคละทุกวิชา ทบทวนก่อนวันสอบ',lang:'th-TH',st:[],gen:[]},
+];
+S.forEach((s,i)=>s.c=CANDY[i%CANDY.length]);
+
+const fromSt=([q,o,e,pic,x])=>mk(q,o,{e:e||undefined,pic:pic||undefined,...(x||{})});
+const thunks=s=>[...s.st.map(t=>()=>fromSt(t)),...s.gen];
+const key=q=>q.q+'|'+(q.pic||'')+'|'+q.a;
+function make(id,n=10){
+  const out=[],seen=new Set();
+  if(id==='mix'){
+    const subs=S.filter(x=>x.id!=='mix');let g=0;
+    while(out.length<n&&g++<300){const s=pick(subs);const q={lang:s.lang,...pick(thunks(s))()};if(!seen.has(key(q))){seen.add(key(q));out.push(q)}}
+    return out;
+  }
+  const s=S.find(x=>x.id===id);
+  const c=shuf([...s.st.map(t=>()=>fromSt(t)),...s.gen.flatMap(g=>[g,g])]);
+  for(let i=0;out.length<n&&i<c.length*3;i++){const q={lang:s.lang,...c[i%c.length]()};if(!seen.has(key(q))){seen.add(key(q));out.push(q)}}
+  return out;
+}
+
+/* ---------- storage, sound, speech ---------- */
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let ac;
+function tone(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime;(ok?[660,880,1175]:[260,200]).forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*.11;o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+const canSay='speechSynthesis' in window;
+function say(t,lang){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=s.getVoices().find(v=>v.lang.replace('_','-').toLowerCase().startsWith(lang.slice(0,2)));if(v)u.voice=v;u.rate=.85;s.speak(u)}catch(e){}}
+const strip=h=>h.replace(/<[^>]+>/g,'').replace(/___/g,'blank');
+const stars=x=>x>=9?3:x>=7?2:x>=5?1:0;
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+/* ---------- views ---------- */
+let st={view:'home'};
+function countdown(){
+  const t=new Date();t.setHours(0,0,0,0);const d=Math.round((new Date(2026,11,22)-t)/864e5);
+  if(d>1)return`<span class="pill">อีก ${d} วันสอบกลางภาค</span>`;
+  if(d===1)return'<span class="pill">พรุ่งนี้สอบแล้ว สู้ ๆ</span>';
+  if(d>=-2)return'<span class="pill">ช่วงสอบ ทบทวนวิชาของพรุ่งนี้</span>';
+  return'';
+}
+function home(){
+  const tot=get('candy-total',0),best=get('candy-best',{});
+  return`<header class="top"><div class="wrap"><div><p class="kick">ติวสอบกลางภาค ป.1 · GCC</p><h1>ร้านขนมความรู้</h1><p>ตอบถูก 1 ข้อ ได้ขนม 1 เม็ด เลือกวิชาแล้วเก็บขนมใส่โหลให้เต็ม</p>${countdown()}</div><figure class="bigjar">${jar(tot,35)}<figcaption>สะสมแล้ว <b>${tot}</b> เม็ด</figcaption></figure></div></header>
+  <section class="band"><div class="wrap"><h2>เลือกวิชาที่จะเล่น</h2><div class="grid">${S.map(s=>`<button class="subj" data-s="${s.id}">${candyIcon(s.c)}<span><b>${s.n}</b><small>${s.d}</small></span>${best[s.id]!=null&&stars(best[s.id])?`<em aria-label="ดาวที่ดีที่สุด">${'★'.repeat(stars(best[s.id]))}</em>`:''}</button>`).join('')}</div>
+  <p class="note">คำถามแต่งขึ้นตามหัวข้อสอบที่โรงเรียนแจก ไม่ใช่ข้อสอบจริง · รอบละ 10 ข้อ สุ่มใหม่ทุกครั้ง · กดปุ่มลำโพงเพื่อฟังโจทย์</p></div></section>`;
+}
+function quiz(){
+  const q=st.qs[st.i],done=st.pick!=null,s=S.find(x=>x.id===st.sub);
+  const dots=st.qs.map((_,k)=>`<i class="${k<st.i||(k===st.i&&done)?(st.res[k]?'ok':'no'):k===st.i?'on':''}"></i>`).join('');
+  const opts=q.opts.map((o,k)=>{let c='';if(done){if(o===q.a)c='right';else if(k===st.pick)c='wrong'}return`<button class="opt ${c}" data-k="${k}"${done?' disabled':''}>${o}</button>`}).join('');
+  const ok=done&&q.opts[st.pick]===q.a;
+  const fb=!done?'':ok?`<div class="fb ok" role="status"><b>เก่งมาก!</b> ได้ขนมเพิ่ม 1 เม็ด${q.e?`<span>${q.e}</span>`:''}<button id="next" class="go">${st.i+1<st.qs.length?'ข้อต่อไป ›':'ดูผล ›'}</button></div>`
+   :`<div class="fb no" role="status"><b>ยังไม่ถูกนะ</b> คำตอบที่ถูกคือ “${q.a}”${q.e?`<span>${q.e}</span>`:''}<button id="next" class="go">${st.i+1<st.qs.length?'ข้อต่อไป ›':'ดูผล ›'}</button></div>`;
+  return`<div class="bar"><button id="home" class="ghost">‹ เลือกวิชา</button><b>${st.fix?'ฝึกข้อที่ผิด · ':''}${s.n}</b><span class="prog" aria-label="ข้อ ${st.i+1} จาก ${st.qs.length}">${dots}</span></div>
+  <section class="band"><div class="play"><div class="card"><p class="num">ข้อ ${st.i+1} จาก ${st.qs.length}</p>
+  <div class="qrow"><h2 class="q">${q.q}</h2>${canSay?`<button id="say" class="say" aria-label="อ่านโจทย์ออกเสียง">${SPK}</button>`:''}</div>
+  ${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="opts">${opts}</div>${fb}</div>
+  <aside class="side">${jar(st.score,10)}<p>ขนมรอบนี้ <b>${st.score}</b> เม็ด</p></aside></div></section>`;
+}
+function end(){
+  const n=st.qs.length,s=st.score,x=stars(s*10/n),sub=S.find(v=>v.id===st.sub);
+  const msg=x===3?'สุดยอด! พร้อมสอบวิชานี้แล้ว':x===2?'เก่งมาก อีกนิดเดียวจะได้ 3 ดาว':x===1?'ดีแล้ว ลองฝึกข้อที่ผิดอีกรอบนะ':'ไม่เป็นไร ค่อย ๆ ฝึกข้อที่ผิด แล้วลองใหม่';
+  return`<div class="bar"><button id="home" class="ghost">‹ เลือกวิชา</button><b>${sub.n}</b></div>
+  <section class="band"><div class="endv"><figure>${jar(s,10)}</figure><div><p class="num">${st.fix?'ฝึกข้อที่ผิด':'จบรอบแล้ว'}</p><h1>ได้ขนม ${s} จาก ${n} เม็ด</h1><p class="stars" aria-label="${x} ดาว">${'★'.repeat(x)}${'☆'.repeat(3-x)}</p><p>${msg}</p>
+  <div class="btns"><button id="again" class="go">เล่นวิชานี้อีกรอบ</button>${st.wrong.length?`<button id="fix" class="alt">ฝึกข้อที่ผิด (${st.wrong.length} ข้อ)</button>`:''}<button id="home2" class="ghost">เลือกวิชาอื่น</button></div></div></div></section>`;
+}
+function render(){
+  $('#app').innerHTML=st.view==='quiz'?quiz():st.view==='end'?end():home();
+}
+function begin(sub,qs,fix){
+  st={view:'quiz',sub,qs:qs||make(sub),i:0,pick:null,score:0,res:[],wrong:[],fix:!!fix};
+  render();scrollTo(0,0);
+}
+$('#app').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){begin(b.dataset.s);return}
+  if(b.id==='home'||b.id==='home2'){try{speechSynthesis.cancel()}catch(x){}st={view:'home'};render();scrollTo(0,0);return}
+  if(b.id==='say'){const q=st.qs[st.i];say(q.say||strip(q.q),q.lang||'th-TH');return}
+  if(b.dataset.k!=null&&st.pick==null){
+    const k=+b.dataset.k,q=st.qs[st.i],ok=q.opts[k]===q.a;
+    st.pick=k;st.res[st.i]=ok?1:0;
+    if(ok){st.score++;put('candy-total',get('candy-total',0)+1)}else st.wrong.push(q);
+    tone(ok);render();
+    const nx=$('#next');if(nx)nx.focus({preventScroll:true});
+    return;
+  }
+  if(b.id==='next'){
+    st.i++;st.pick=null;
+    if(st.i>=st.qs.length){st.view='end';if(!st.fix){const best=get('candy-best',{}),v=st.score*10/st.qs.length;if(best[st.sub]==null||v>best[st.sub]){best[st.sub]=v;put('candy-best',best)}}}
+    render();scrollTo(0,0);return;
+  }
+  if(b.id==='again'){begin(st.sub);return}
+  if(b.id==='fix'){const w=st.wrong.map(q=>({...q,opts:shuf(q.opts)}));begin(st.sub,w,true);return}
+});
+function start(d){if(d&&d.view)st=d;render()}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
