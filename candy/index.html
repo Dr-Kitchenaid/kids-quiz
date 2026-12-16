@@ -37,6 +37,13 @@ h2{font-size:24px;line-height:1.25;margin:0 0 16px}
 .subj b{display:block;font-size:19px;line-height:1.2}
 .subj small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
 .subj em{position:absolute;top:6px;right:12px;font-style:normal;color:#e0a100;font-size:15px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.day{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.day.next{border-color:var(--lem);box-shadow:0 0 0 3px var(--lem)}
+.dh{margin:0;font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dh span{background:var(--lem);color:#2b1030;border-radius:999px;padding:2px 12px;font-size:14px}
+.day ol{margin:0 0 6px;padding-left:22px;font-size:15px;line-height:1.55;color:var(--soft)}
+.dbtn{margin-top:auto;display:flex;align-items:center;gap:10px}.dbtn .go{margin-left:0}.dbtn em{font-style:normal;color:#f5a623;font-size:20px}
 .note{color:var(--soft);font-size:14px;margin-top:20px}
 
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--rasp);color:#fff;padding:10px max(5vw,16px)}
@@ -284,6 +291,24 @@ const scienceST=[
  ['Which can you blow to make a sound?',['a whistle','a book','a spoon']],
  ['In the library we should be ___.',['quiet','loud','noisy']],
  ['Which shoes help you walk quietly?',['soft slippers','tap shoes','wooden clogs']],
+ ['We talk with our ___.',['mouth','ears','hands'],'talk = พูด ใช้ปาก'],
+ ['We listen with our ___.',['ears','mouth','feet'],'listen = ฟัง ใช้หู'],
+ ['When your friend is talking, you should ___.',['listen and wait for your turn','shout at the same time','walk away'],'ผลัดกันพูด ผลัดกันฟัง'],
+ ['Which body part do we use to hear?',['ears','eyes','tongue']],
+ ['A sound is far away. It sounds ___.',['quieter','louder','the same'],'ยิ่งไกล เสียงยิ่งเบา'],
+ ['A sound is close to you. It sounds ___.',['louder','quieter','gone'],'ยิ่งใกล้ เสียงยิ่งดัง'],
+ ['A sound is too loud. What should you do?',['cover your ears and move away','go closer','shout louder']],
+ ['What do workers wear to protect their ears from loud noise?',['ear defenders','sunglasses','gloves'],'ear defenders = ที่ครอบหูกันเสียง'],
+ ['Which sound can you hear in the kitchen?',['a pan sizzling','a lion roaring','a ship horn']],
+ ['Which sound can you hear outside?',['a bird singing','a toothbrush','a pencil on paper']],
+ ['Which sound tells us there is danger?',['a fire alarm','a bird singing','a soft song'],'บางเสียงเตือนอันตราย เช่น สัญญาณไฟไหม้ ไซเรน'],
+ ['Which sound helps keep us safe on the road?',['a car horn','a whisper','a clock ticking']],
+ ['Which makes a quiet sound?',['a clock ticking','a fire engine','a drum']],
+ ['Which way of moving is loud?',['stamping your feet','tiptoeing','walking softly']],
+ ['Which way of moving is quiet?',['tiptoeing','jumping on the floor','stamping your feet']],
+ ['Which can you shake to make a sound?',['a shaker','a pillow','a book']],
+ ['Which can you hit to make a sound?',['a drum','a cushion','a sock']],
+ ['Which can you pluck to make a sound?',['a guitar string','a whistle','a drum'],'pluck = ดีด'],
 ];
 
 /* ---------- English ---------- */
@@ -427,8 +452,99 @@ const wellST=[
  ['You lose a game. You say ___',['"Well done!"','"I hate this!"','"You cheated!"']],
  ['What can you play with your family?',['a board game','homework','a test']],
  ['Before we play a game, we learn the ___.',['rules','colours','songs']],
+ ['Your mum’s son is your ___.',['brother','sister','aunt'],'brother = พี่ชาย/น้องชาย'],
+ ['Your mum’s daughter is your ___.',['sister','brother','uncle'],'sister = พี่สาว/น้องสาว'],
+ ['Your mum’s sister is your ___.',['aunt','grandma','cousin'],'aunt = ป้า/น้า/อา (ผู้หญิง)'],
+ ['Your dad’s brother is your ___.',['uncle','grandpa','cousin'],'uncle = ลุง/อา (ผู้ชาย)'],
+ ['Your dad’s mum is your ___.',['grandma','aunt','sister'],'grandma = ย่า/ยาย'],
+ ['Your mum’s dad is your ___.',['grandpa','uncle','brother'],'grandpa = ตา/ปู่'],
+ ['The youngest person in the family is the ___.',['baby','grandpa','dad']],
+ ['Mum and dad are my ___.',['parents','friends','teachers'],'parents = พ่อแม่'],
+ ['Which word is a family member?',['brother','teacher','doctor']],
+ ['Which word is a family member?',['grandma','driver','classmate']],
+ ['Draw your family. Who can be in your family?',['the people who look after you and live with you','people you see in the shop','people on TV']],
 ];
 
+
+/* ---------- ดนตรี · นาฏศิลป์ ---------- */
+const danceST=[
+ ['ท่าเลียนแบบ “นก” ควรทำอย่างไร',['กางแขนขยับขึ้นลงเหมือนกระพือปีก','กระโดดสองเท้าไปข้างหน้า','คลานต่ำกับพื้น']],
+ ['ท่าเลียนแบบ “กระต่าย” ควรทำอย่างไร',['ทำมือเป็นหูไว้บนหัว แล้วกระโดด','กางแขนบิน','เลื้อยกับพื้น']],
+ ['ท่าเลียนแบบ “ช้าง” ควรทำอย่างไร',['ห้อยแขนแกว่งเหมือนงวง แล้วเดินช้า ๆ','กระโดดเร็ว ๆ','กระพือแขนเหมือนปีก']],
+ ['ท่าเลียนแบบ “งู” ควรทำอย่างไร',['ประกบมือ แล้วส่ายตัวเลื้อยไปมา','กระโดดสูง ๆ','กางแขนบิน']],
+ ['ท่าเลียนแบบ “เต่า” ควรทำอย่างไร',['คลานช้า ๆ','วิ่งเร็ว ๆ','กระโดดสูง']],
+ ['ท่าเลียนแบบ “ผีเสื้อ” ควรทำอย่างไร',['กางแขนขยับเบา ๆ เดินเขย่งปลายเท้า','กระทืบเท้าแรง ๆ','นอนกลิ้งกับพื้น']],
+ ['ท่าเลียนแบบ “ต้นไม้โดนลมพัด” ควรทำอย่างไร',['ชูแขนขึ้น แล้วโยกตัวไปมาช้า ๆ','นอนนิ่ง ๆ','วิ่งเร็ว ๆ']],
+ ['ท่าเลียนแบบ “ฝนตก” ควรทำอย่างไร',['ยกมือสูง แล้วกระดิกนิ้วลงมาช้า ๆ','กระทืบเท้าแรง ๆ','กอดอกนิ่ง ๆ']],
+ ['ท่าเลียนแบบ “ดอกไม้บาน” ควรทำอย่างไร',['ประกบมือ แล้วค่อย ๆ แบออก','กำมือแน่น','ซ่อนมือไว้ข้างหลัง']],
+ ['ท่าเลียนแบบ “คนแปรงฟัน” ทำอย่างไร',['ทำมือถือแปรง ถูไปมาที่ปาก','ทำมือหวีผม','ทำมือตักข้าว']],
+ ['ท่าเลียนแบบ “คนกวาดบ้าน” ทำอย่างไร',['ทำมือจับไม้กวาด ปัดไปมา','ทำท่าว่ายน้ำ','ทำมือแปรงฟัน']],
+ ['ข้อใดเป็นการเลียนแบบท่าทาง “ธรรมชาติ”',['ลมพัด','กระต่ายกระโดด','คนกินข้าว']],
+ ['ข้อใดเป็นการเลียนแบบท่าทาง “สัตว์”',['ปลาว่ายน้ำ','ฝนตก','คนอาบน้ำ']],
+ ['ข้อใดเป็นการเลียนแบบท่าทาง “คน”',['คุณแม่ทำกับข้าว','ผีเสื้อบิน','พระอาทิตย์ขึ้น']],
+ ['เวลาแสดงท่าเลียนแบบ ควรทำอย่างไร',['ทำตามจังหวะเพลง และระวังไม่ชนเพื่อน','วิ่งชนเพื่อน','ยืนนิ่งไม่ทำอะไร']],
+];
+
+/* ---------- การงานอาชีพ (งานบ้าน) ---------- */
+const workST=[
+ ['ข้อใดเป็นงานบ้านที่เด็ก ป.1 ช่วยทำได้',['เก็บของเล่นเข้าที่','ซ่อมไฟฟ้า','ขับรถไปตลาด']],
+ ['เล่นของเล่นเสร็จแล้ว ควรทำอย่างไร',['เก็บเข้าที่ให้เรียบร้อย','ทิ้งไว้บนพื้น','รอให้คุณแม่เก็บ']],
+ ['ตื่นนอนแล้ว ควรทำอะไรกับที่นอน',['พับผ้าห่ม จัดหมอนให้เรียบร้อย','ปล่อยไว้แบบเดิม','โยนหมอนลงพื้น']],
+ ['ก่อนกินข้าว ควรทำอะไร',['ล้างมือให้สะอาด','วิ่งเล่น','นอนพัก']],
+ ['กินข้าวเสร็จแล้ว ช่วยงานบ้านอย่างไรได้',['เก็บจานไปไว้ที่อ่างล้างจาน','ทิ้งจานไว้บนโต๊ะ','เอาจานไปซ่อน']],
+ ['เสื้อผ้าที่ใส่แล้ว ควรเอาไปไว้ที่ใด',['ตะกร้าผ้าใช้แล้ว','ใต้เตียง','บนโต๊ะกินข้าว']],
+ ['อุปกรณ์ใดใช้กวาดพื้น',['ไม้กวาด','ช้อน','กรรไกร']],
+ ['อุปกรณ์ใดใช้ถูพื้น',['ไม้ถูพื้น','ไม้บรรทัด','แปรงสีฟัน']],
+ ['อุปกรณ์ใดใช้ตักขยะที่กวาดรวมไว้',['ที่ตักผง','ฟองน้ำ','ไม้แขวนเสื้อ']],
+ ['ขยะ ควรทิ้งที่ใด',['ถังขยะ','ข้างทาง','ใต้โต๊ะ']],
+ ['รองเท้าที่ถอดแล้ว ควรเก็บอย่างไร',['วางเป็นคู่ไว้ที่ชั้นวางรองเท้า','โยนไว้กลางบ้าน','ใส่ไว้ในตู้เย็น']],
+ ['ก่อนไปโรงเรียน ควรเตรียมอะไร',['จัดกระเป๋าและอุปกรณ์การเรียน','เปิดทีวีดู','นอนต่อ']],
+ ['ทำงานบ้านเสร็จ ควรทำอย่างไรกับอุปกรณ์',['ทำความสะอาดแล้วเก็บเข้าที่','ทิ้งไว้ตรงนั้น','โยนทิ้ง']],
+ ['การช่วยงานบ้านมีประโยชน์อย่างไร',['บ้านสะอาด และช่วยแบ่งเบาภาระพ่อแม่','ทำให้บ้านรก','ไม่มีประโยชน์']],
+ ['ข้อใดเป็นการใช้น้ำอย่างประหยัด',['ปิดก๊อกน้ำทุกครั้งหลังใช้','เปิดน้ำทิ้งไว้','เล่นน้ำจากก๊อกนาน ๆ']],
+];
+
+/* ---------- ว่ายน้ำ ---------- */
+const swimST=[
+ ['การเป่าน้ำ ทำอย่างไร',['หายใจเข้าเหนือน้ำ แล้วก้มหน้าเป่าลมออกในน้ำ','ดื่มน้ำในสระ','หายใจเข้าตอนหน้าอยู่ใต้น้ำ']],
+ ['เวลาเป่าลมออกในน้ำ จะเห็นอะไร',['ฟองอากาศปุด ๆ','ปลาตัวเล็ก ๆ','น้ำเปลี่ยนสี']],
+ ['ก่อนก้มหน้าลงเป่าน้ำ ควรทำอะไร',['หายใจเข้าทางปากเหนือน้ำ','หายใจเข้าใต้น้ำ','ตะโกนเสียงดัง']],
+ ['ฝึกเป่าน้ำแล้วได้อะไร',['ฝึกการหายใจ และไม่กลัวน้ำ','ทำให้สำลักน้ำ','ทำให้ตัวจม']],
+ ['โฟมช่วยอะไรเวลาเรียนว่ายน้ำ',['ช่วยให้ตัวลอย','ทำให้ตัวจม','ใช้ตีเพื่อนเล่น']],
+ ['จับโฟมว่ายน้ำ ควรจับอย่างไร',['จับโฟมด้วยมือทั้งสองข้าง แขนเหยียดไปข้างหน้า','ใช้เท้าเหยียบโฟม','วางโฟมไว้บนหัว']],
+ ['ขณะจับโฟม ขาควรทำอะไร',['เตะขาขึ้นลงสลับกัน','อยู่นิ่ง ๆ','ยืนบนพื้นสระ']],
+ ['ก่อนลงสระว่ายน้ำ ควรทำอะไร',['อบอุ่นร่างกาย และอาบน้ำ','กินข้าวอิ่ม ๆ แล้วลงทันที','วิ่งกระโดดลงสระ']],
+ ['ข้อใดทำถูกต้องเมื่ออยู่ที่สระว่ายน้ำ',['เดินช้า ๆ ไม่วิ่งรอบสระ','วิ่งเล่นรอบสระ','ผลักเพื่อนลงน้ำ']],
+ ['ลงสระว่ายน้ำได้เมื่อใด',['เมื่อครูหรือผู้ใหญ่อยู่ด้วย','ลงคนเดียวเมื่อไรก็ได้','ตอนที่ไม่มีใครเห็น']],
+ ['ชุดใดเหมาะกับการว่ายน้ำ',['ชุดว่ายน้ำ หมวกว่ายน้ำ แว่นตาว่ายน้ำ','ชุดนักเรียน','ชุดนอน']],
+ ['อุปกรณ์ใดช่วยไม่ให้น้ำเข้าตา',['แว่นตาว่ายน้ำ','หมวกแก๊ป','รองเท้าแตะ']],
+ ['ขึ้นจากสระแล้ว ควรทำอย่างไร',['อาบน้ำ สระผมให้สะอาด','ใส่ชุดเปียกกลับบ้าน','นอนตากแดดไม่ต้องอาบน้ำ']],
+ ['ถ้ารู้สึกกลัวหรือเหนื่อยในน้ำ ควรทำอย่างไร',['เกาะโฟมหรือขอบสระ แล้วบอกครู','ดิ้นแรง ๆ','ปล่อยโฟมทิ้ง']],
+];
+
+/* ---------- พลศึกษา ---------- */
+const peST=[
+ ['ข้อใดเป็นการเคลื่อนไหวแบบเคลื่อนที่',['วิ่ง','ก้มตัว','บิดลำตัว'],'เคลื่อนที่ = ร่างกายย้ายจากที่หนึ่งไปอีกที่หนึ่ง'],
+ ['ข้อใดเป็นการเคลื่อนไหวแบบเคลื่อนที่',['กระโดดไปข้างหน้า','แกว่งแขน','หมุนคอ'],'เคลื่อนที่ = ร่างกายย้ายจากที่หนึ่งไปอีกที่หนึ่ง'],
+ ['ข้อใดเป็นการเคลื่อนไหวแบบเคลื่อนที่',['เดิน','ยืดแขน','เงยหน้า'],'เคลื่อนที่ = ร่างกายย้ายจากที่หนึ่งไปอีกที่หนึ่ง'],
+ ['ข้อใดเป็นการเคลื่อนไหวแบบอยู่กับที่',['ก้มแตะปลายเท้า','วิ่ง','กระโดดไปข้างหน้า'],'อยู่กับที่ = ขยับร่างกาย แต่ไม่ย้ายที่'],
+ ['ข้อใดเป็นการเคลื่อนไหวแบบอยู่กับที่',['แกว่งแขน','เดิน','วิ่งเหยาะ'],'อยู่กับที่ = ขยับร่างกาย แต่ไม่ย้ายที่'],
+ ['ข้อใดเป็นการเคลื่อนไหวแบบอยู่กับที่',['บิดลำตัวไปซ้ายขวา','กระโดดสองเท้าไปข้างหน้า','สไลด์ไปด้านข้าง'],'อยู่กับที่ = ขยับร่างกาย แต่ไม่ย้ายที่'],
+ ['การเคลื่อนไหวแบบเคลื่อนที่ หมายถึงข้อใด',['ร่างกายย้ายจากที่หนึ่งไปอีกที่หนึ่ง','ขยับร่างกายแต่ยืนอยู่ที่เดิม','นอนนิ่ง ๆ']],
+ ['การเคลื่อนไหวแบบอยู่กับที่ หมายถึงข้อใด',['ขยับร่างกายแต่อยู่ที่เดิม','วิ่งไปรอบสนาม','กระโดดไปข้างหน้า']],
+ ['การกระโดดเขย่ง ใช้กี่เท้า',['เท้าเดียว','สองเท้าพร้อมกัน','ไม่ใช้เท้า']],
+ ['กระโดดแล้วลงพื้น ควรทำอย่างไร',['ย่อเข่าเล็กน้อย ลงด้วยปลายเท้า','ขาเหยียดตรงแข็ง ๆ','ลงด้วยส้นเท้าแรง ๆ']],
+ ['ก่อนออกกำลังกาย ควรทำอะไร',['อบอุ่นร่างกาย','กินขนมเยอะ ๆ','นอนหลับ']],
+ ['ออกกำลังกายเสร็จ ควรทำอย่างไร',['คลายกล้ามเนื้อ และพักดื่มน้ำ','กินน้ำอัดลมทันที','วิ่งต่อจนหมดแรง']],
+ ['เล่นกิจกรรมกับเพื่อน ควรทำอย่างไร',['ระวังไม่ชนเพื่อน และทำตามกติกา','ผลักเพื่อน','เล่นแรง ๆ ไม่สนใจใคร']],
+ ['การเคลื่อนไหวร่างกายมีประโยชน์อย่างไร',['ทำให้ร่างกายแข็งแรง','ทำให้ป่วย','ทำให้ขี้เกียจ']],
+];
+
+const DAYS=[
+ {id:'d22',dt:22,n:'อังคาร 22 ธ.ค.',ids:['th','math','sci','eng','soc','maths'],list:['ภาษาไทย ฉบับ 1','คณิตศาสตร์ ฉบับ 1','วิทยาศาสตร์ ฉบับ 1','ภาษาอังกฤษ ฉบับ 1','สังคมศึกษา ฉบับ 1','ประวัติศาสตร์ ฉบับ 1','Mathematics','English']},
+ {id:'d23',dt:23,n:'พุธ 23 ธ.ค.',ids:['cn','dance','code','well','work','swim','pe'],list:['ภาษาจีน','ดนตรี – นาฏศิลป์','Coding','Computer','Wellbeing','การงานอาชีพ','ว่ายน้ำ','พลศึกษา']},
+ {id:'d24',dt:24,n:'พฤหัสบดี 24 ธ.ค.',ids:['th','math','sci','eng','soc','science'],list:['ภาษาไทย ฉบับ 2','คณิตศาสตร์ ฉบับ 2','วิทยาศาสตร์ ฉบับ 2','ภาษาอังกฤษ ฉบับ 2','สังคมศึกษา ฉบับ 2','ประวัติศาสตร์ ฉบับ 2','Science']},
+];
 const S=[
  {id:'th',n:'ภาษาไทย',d:'สะกดคำ ควบกล้ำ อักษรนำ อ่านจับใจความ',lang:'th-TH',st:thST,gen:thGEN},
  {id:'math',n:'คณิตศาสตร์',d:'บวกลบไม่เกิน 100 จำนวน รูปเรขาคณิต วัดความยาว',lang:'th-TH',st:mathST,gen:mathGEN},
@@ -438,8 +554,12 @@ const S=[
  {id:'maths',n:'Mathematics',d:'Time, money, length and capacity',lang:'en-US',st:mathsST,gen:mathsGEN},
  {id:'cn',n:'ภาษาจีน',d:'บทที่ 5 现在几点 · บทที่ 6 我有眼睛',lang:'th-TH',st:cnST,gen:cnGEN},
  {id:'code',n:'Coding · Computer',d:'เรียงลำดับคำสั่ง ดีบัก โปรแกรมวาดภาพ',lang:'th-TH',st:codeST,gen:codeGEN},
- {id:'well',n:'Wellbeing',d:'Unit 3 My friends and family · good friends · turtle game',lang:'en-US',st:wellST,gen:[]},
- {id:'science',n:'Science',d:'Loud and quiet sounds, making sounds',lang:'en-US',st:scienceST,gen:[]},
+ {id:'well',n:'Wellbeing',d:'Unit 3 family, family members, special friends, playing games',lang:'en-US',st:wellST,gen:[]},
+ {id:'science',n:'Science',d:'Unit 4 Making Sounds: loud, quiet, hearing, sounds around us',lang:'en-US',st:scienceST,gen:[]},
+ {id:'dance',n:'ดนตรี · นาฏศิลป์',d:'ท่าทางเลียนแบบธรรมชาติ สัตว์ คน',lang:'th-TH',st:danceST,gen:[]},
+ {id:'work',n:'การงานอาชีพ',d:'งานบ้าน เก็บของ ทำความสะอาด',lang:'th-TH',st:workST,gen:[]},
+ {id:'swim',n:'ว่ายน้ำ',d:'เป่าน้ำเบื้องต้น จับโฟม ความปลอดภัย',lang:'th-TH',st:swimST,gen:[]},
+ {id:'pe',n:'พลศึกษา',d:'เคลื่อนไหวแบบเคลื่อนที่ · แบบอยู่กับที่',lang:'th-TH',st:peST,gen:[]},
  {id:'mix',n:'รวมทุกวิชา',d:'สุ่มคละทุกวิชา ทบทวนก่อนวันสอบ',lang:'th-TH',st:[],gen:[]},
 ];
 S.forEach((s,i)=>s.c=CANDY[i%CANDY.length]);
@@ -449,8 +569,9 @@ const thunks=s=>[...s.st.map(t=>()=>fromSt(t)),...s.gen];
 const key=q=>q.q+'|'+(q.pic||'')+'|'+q.a;
 function make(id,n=10){
   const out=[],seen=new Set();
-  if(id==='mix'){
-    const subs=S.filter(x=>x.id!=='mix');let g=0;
+  const dy=DAYS.find(x=>x.id===id);
+  if(id==='mix'||dy){
+    const subs=dy?S.filter(x=>dy.ids.includes(x.id)):S.filter(x=>x.id!=='mix');let g=0;
     while(out.length<n&&g++<300){const s=pick(subs);const q={lang:s.lang,...pick(thunks(s))()};if(!seen.has(key(q))){seen.add(key(q));out.push(q)}}
     return out;
   }
@@ -471,6 +592,12 @@ const strip=h=>h.replace(/<[^>]+>/g,'').replace(/___/g,'blank');
 const stars=x=>x>=9?3:x>=7?2:x>=5?1:0;
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 
+
+/* ---------- ตารางสอบ ---------- */
+const subj=id=>S.find(x=>x.id===id)||DAYS.find(x=>x.id===id);
+function nextDay(){const t=new Date();if(t.getHours()>=16)t.setDate(t.getDate()+1);t.setHours(0,0,0,0);const d=DAYS.find(x=>new Date(2026,11,x.dt)>=t);return d?d.id:''}
+function sched(best){const nx=nextDay();return`<section class="band sched"><div class="wrap"><h2>ตารางสอบ · ทบทวนทีละวัน</h2><div class="days">${DAYS.map(d=>`<div class="day${d.id===nx?' next':''}"><p class="dh">${d.n}${d.id===nx?'<span>สอบถัดไป</span>':''}</p><ol>${d.list.map(x=>`<li>${x}</li>`).join('')}</ol><div class="dbtn"><button class="go" data-s="${d.id}">ทบทวนวิชาวันนี้</button>${best[d.id]!=null&&stars(best[d.id])?`<em aria-label="ดาวที่ดีที่สุด">${'★'.repeat(stars(best[d.id]))}</em>`:''}</div></div>`).join('')}</div><p class="note">สอบปฏิบัติ 14–18 ธ.ค. ไปแล้ว · ปุ่ม “ทบทวนวิชาวันนี้” สุ่มคละเฉพาะวิชาที่สอบวันนั้น</p></div></section>`}
+
 /* ---------- views ---------- */
 let st={view:'home'};
 function countdown(){
@@ -483,11 +610,12 @@ function countdown(){
 function home(){
   const tot=get('candy-total',0),best=get('candy-best',{});
   return`<header class="top"><div class="wrap"><div><p class="kick">ติวสอบกลางภาค ป.1 · GCC</p><h1>ร้านขนมความรู้</h1><p>ตอบถูก 1 ข้อ ได้ขนม 1 เม็ด เลือกวิชาแล้วเก็บขนมใส่โหลให้เต็ม</p>${countdown()}</div><figure class="bigjar">${jar(tot,35)}<figcaption>สะสมแล้ว <b>${tot}</b> เม็ด</figcaption></figure></div></header>
+  ${sched(best)}
   <section class="band"><div class="wrap"><h2>เลือกวิชาที่จะเล่น</h2><div class="grid">${S.map(s=>`<button class="subj" data-s="${s.id}">${candyIcon(s.c)}<span><b>${s.n}</b><small>${s.d}</small></span>${best[s.id]!=null&&stars(best[s.id])?`<em aria-label="ดาวที่ดีที่สุด">${'★'.repeat(stars(best[s.id]))}</em>`:''}</button>`).join('')}</div>
   <p class="note">คำถามแต่งขึ้นตามหัวข้อสอบที่โรงเรียนแจก ไม่ใช่ข้อสอบจริง · รอบละ 10 ข้อ สุ่มใหม่ทุกครั้ง · กดปุ่มลำโพงเพื่อฟังโจทย์</p></div></section>`;
 }
 function quiz(){
-  const q=st.qs[st.i],done=st.pick!=null,s=S.find(x=>x.id===st.sub);
+  const q=st.qs[st.i],done=st.pick!=null,s=subj(st.sub);
   const dots=st.qs.map((_,k)=>`<i class="${k<st.i||(k===st.i&&done)?(st.res[k]?'ok':'no'):k===st.i?'on':''}"></i>`).join('');
   const opts=q.opts.map((o,k)=>{let c='';if(done){if(o===q.a)c='right';else if(k===st.pick)c='wrong'}return`<button class="opt ${c}" data-k="${k}"${done?' disabled':''}>${o}</button>`}).join('');
   const ok=done&&q.opts[st.pick]===q.a;
@@ -500,7 +628,7 @@ function quiz(){
   <aside class="side">${jar(st.score,10)}<p>ขนมรอบนี้ <b>${st.score}</b> เม็ด</p></aside></div></section>`;
 }
 function end(){
-  const n=st.qs.length,s=st.score,x=stars(s*10/n),sub=S.find(v=>v.id===st.sub);
+  const n=st.qs.length,s=st.score,x=stars(s*10/n),sub=subj(st.sub);
   const msg=x===3?'สุดยอด! พร้อมสอบวิชานี้แล้ว':x===2?'เก่งมาก อีกนิดเดียวจะได้ 3 ดาว':x===1?'ดีแล้ว ลองฝึกข้อที่ผิดอีกรอบนะ':'ไม่เป็นไร ค่อย ๆ ฝึกข้อที่ผิด แล้วลองใหม่';
   return`<div class="bar"><button id="home" class="ghost">‹ เลือกวิชา</button><b>${sub.n}</b></div>
   <section class="band"><div class="endv"><figure>${jar(s,10)}</figure><div><p class="num">${st.fix?'ฝึกข้อที่ผิด':'จบรอบแล้ว'}</p><h1>ได้ขนม ${s} จาก ${n} เม็ด</h1><p class="stars" aria-label="${x} ดาว">${'★'.repeat(x)}${'☆'.repeat(3-x)}</p><p>${msg}</p>
